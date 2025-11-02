@@ -1,6 +1,5 @@
-# Ruby Code Documentation
-
-Auto-generated documentation for Ruby files, including classes, global methods and their comments.
+This is an auto-generated documentation for Ruby files by tongyi AI, including classes, global methods and their comments.  
+The description may have confusion due to the poor interpretability of LLM. If you are confused please directly contact me.
 
 ## File Index
 1. [MMR.rb](#mmr-rb)
