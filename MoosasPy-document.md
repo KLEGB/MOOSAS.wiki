@@ -2,6 +2,8 @@
 This is an auto-generated documentation for Ruby files by tongyi AI, including classes, global methods and their comments.
 The description may have confusion due to the poor interpretability of LLM. If you are confused please directly contact me.
 
+# Project Documentation
+
 ## 📁 Folder Structure
 ```
 📂 **MoosasPy**
@@ -152,7 +154,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     the light transmittance of the glazing
   > 
   > Returns
-  > -------
   > float
   >     the daylight factor
   > Returns:
@@ -176,7 +177,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     the light transmittance of the glazing
   > 
   > Returns
-  > -------
   > float
   >     the daylight factor
   > Returns:
@@ -230,7 +230,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     redirect the grid output file
   > 
   > Returns
-  > -------
   > dict
   >     the daylighting simulation result on the floor:
   >     [{df:daylight factor, satisfied: satification}...{}]
@@ -260,7 +259,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     category 0 for walls, category 1 for glazing.
   > 
   > Returns
-  > -------
   > str
   >     A string containing the Radiance-formatted geometry representation.
   > Returns:
@@ -294,7 +292,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     File path where the generated .rad file will be saved. Default is a path within `path.libDir`.
   > 
   > Returns
-  > -------
   > str
   >     The complete Radiance input string containing sky, materials, and geometry definitions.
   > Returns:
@@ -318,7 +315,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     and its normal is used for projection. Glazing elements are treated as holes in the base face.
   > 
   > Returns
-  > -------
   > list[pygeos.Geometry]
   >     A list of pygeos Geometry objects representing the triangulated opaque regions in world coordinates,
   >     with glazing areas subtracted as holes and projected back from UV to 3D space.
@@ -354,7 +350,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     File path where the Radiance script will be saved. Defaults to a path in `path.libDir`.
   > 
   > Returns
-  > -------
   > str
   >     The complete Radiance input string, including sky, materials, and geometry definitions.
   > Returns:
@@ -382,7 +377,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     If True, appends to the file; otherwise, overwrites it. Default is True.
   > 
   > Returns
-  > -------
   > list of str
   >     List of formatted strings representing grid points and normals written to the file.
   > Returns:
@@ -423,7 +417,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     and apply transformations based on alignment with orthogonal basis vectors.
   > 
   > Returns
-  > -------
   > None
   >     This method initializes instance attributes and does not return any value.
   > Returns:
@@ -445,7 +438,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The instance of the class containing the `regularEdge` attribute and `connectSegment` method.
   > 
   > Returns
-  > -------
   > object
   >     The result of connecting the regular edge segment, type depends on `connectSegment` implementation.
   > Returns:
@@ -471,7 +463,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     A sequence of line segment geometries. Each segment is expected to be a two-point LineString.
   > 
   > Returns
-  > -------
   > pygeos.geometry.Polygon
   >     A closed polygon formed by connecting the input segments, with intersections computed at joints.
   >     If consecutive segments are parallel, their common vertex is replaced with an intersection point 
@@ -498,7 +489,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Must have the same number of coordinates as the original regularized polygon.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A reconnected geometry formed by transforming and connecting de-regularized edges.
   > Returns:
@@ -523,7 +513,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The input vector as a 3D vector. Will be converted to a numpy array.
   > 
   > Returns
-  > -------
   > float
   >     The signed angle (in radians) between the axis and vector. Positive if counter-clockwise,
   >     negative if clockwise when viewed along the [0,0,1] direction.
@@ -549,7 +538,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     determined from the regularized boundary using `Projection.findOrthogonalBasis`. Default is None.
   > 
   > Returns
-  > -------
   > spliter : list of pygeos geometries (LineString)
   >     A list of splitting lines used to subdivide the input boundary when it cannot be represented as a quadrilateral after 
   >     orthogonalization. Each LineString connects vertices to reduce the number of boundary points until a quadrilateral is formed.
@@ -574,7 +562,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The input model containing levels, spaces, and associated geometric data to be processed.
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The input model after processing each space by standardization and boundary regularization.
   > Returns:
@@ -596,7 +583,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The space object to be standardized.
   > 
   > Returns
-  > -------
   > MoosasSpace
   >     The standardized space object.
   > Returns:
@@ -650,7 +636,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Default is "data\energy\Energy.o".
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary containing the energy analysis results with the following structure:
   >     - 'total': dict with keys 'cooling', 'heating', 'lighting', and 'total' representing annual energy demands.
@@ -684,7 +669,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Default is None.
   > 
   > Returns
-  > -------
   > e_data : dict
   >     A dictionary containing the parsed energy results with the following keys:
   >     - 'total': dict with keys 'cooling', 'heating', 'lighting', and 'total' representing total energy demands.
@@ -716,7 +700,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     If True, enables accurate radiation calculation using MoosasRad. Default is False.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary containing the energy input configuration with the following keys:
   >     - 'zones': list of ThermalSettings objects representing thermal settings for each zone.
@@ -743,7 +726,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     A 2-element array or list representing a 2D vector [n[0], n[1]].
   > 
   > Returns
-  > -------
   > int
   >     The orientation angle in degrees, measured clockwise from the positive y-axis, 
   >     ranging from 0 to 360 degrees.
@@ -767,7 +749,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The input number to be evaluated.
   > 
   > Returns
-  > -------
   > int or float
   >     The input value `x` if it is greater than 0, otherwise 0.
   > Returns:
@@ -804,7 +785,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The instance of the MoosasModel class being initialized.
   > 
   > Returns
-  > ------
   > None
   >     This constructor does not return any value.
   > Returns:
@@ -843,7 +823,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The instance of the class containing the template data.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary with string keys representing template parameters and corresponding
   >     values for each parameter. The dictionary includes:
@@ -901,7 +880,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The dictionary containing the template data.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -924,7 +902,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     the EPW file will be imported using `includeEpw`. Default is '545110'.
   > 
   > Returns
-  > -------
   > MoosasWeather
   >     An instance of MoosasWeather containing the loaded weather data.
   > Returns:
@@ -950,7 +927,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     the EPW file will be imported and processed. Default is '545110'.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary containing the loaded cumulative sky data with the following keys:
   >     - 'annualCumSky': annual cumulative sky dome (numpy array or similar structure)
@@ -979,7 +955,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Whether to display the figure immediately. Default is True.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -1004,7 +979,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     If provided, differences in wall counts are displayed in parentheses.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It prints the summary directly to stdout.
   > Returns:
@@ -1027,7 +1001,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Whether to include geometry data in the XML output. Default is False.
   > 
   > Returns
-  > -------
   > ET.Element
   >     The root element of the constructed XML tree containing model data including faces, 
   >     topology, spaces, settings, and shading information.
@@ -1054,7 +1027,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Default is None, which includes all faces.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary representing a GeoJSON FeatureCollection, containing features 
   >     with properties such as normal vector, face ID, category (is_glazing), 
@@ -1094,7 +1066,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Path to the output file. Only *.geo format is supported.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -1116,7 +1087,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Path to the output file. Only *.geo format is supported.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -1153,7 +1123,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The number of ground reflections to consider in radiation calculation. Default is 1.
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The input model with updated space settings including 'zone_summerrad' and 'zone_winterrad' values.
   > Returns:
@@ -1177,7 +1146,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The surface reflection coefficient used in radiation calculation. Default is 1.
   > 
   > Returns
-  > -------
   > MoosasSpace
   >     The input space object with updated settings including 'zone_summerrad' and 'zone_winterrad' values.
   > Returns:
@@ -1210,7 +1178,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     If not provided, the model parameter must be given to generate the geometry.
   > 
   > Returns
-  > -------
   > Iterable[float]
   >     Cumulative radiation values in kWh/m² for each input position.
   > Returns:
@@ -1243,7 +1210,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     path in the temporary directory will be used.
   > 
   > Returns
-  > -------
   > list[Ray | None]
   >     A list of results corresponding to each input ray. If a ray intersects a face, 
   >     the reflected ray is returned. If no intersection occurs, `None` is returned 
@@ -1269,7 +1235,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     The geometric model to be written to the Radiance .geo file. The exact type depends on the expected input of `write_geo`, typically a structured representation of 3D geometry.
   > 
   > Returns
-  > -------
   > str
   >     The absolute file path to the generated .geo file.
   > Returns:
@@ -1319,7 +1284,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     Whether to consider a leap year in the sky matrix generation and day count.
   > 
   > Returns
-  > -------
   > Iterable[float]
   >     Average daily sun hours for each position, in units of hours per day.
   >     The result accounts for shading, orientation, and valid sun exposure during the specified period.
@@ -1373,7 +1337,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     rdf format, following the definition of rdflib module. Default : 'turtle'
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1400,7 +1363,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
   >     cut out the unuse nodes (elements and faces)
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -1418,7 +1380,6 @@ The description may have confusion due to the poor interpretability of LLM. If y
     - weather : MoosasWeather - weather object and information
 
 Examples
---------
 >>> from MoosasPy.geometry.spaceGen import CCRSpaceGeneration
 >>> model = transform('test.obj', method=CCRSpaceGeneration)
 >>> model.save('output.xml', fmt='xml')
@@ -1429,7 +1390,6 @@ Energy analysis example:
 >>> print(f"Total energy demand: {results['total']['cooling'] + results['total']['heating']} kWh")
 
 Notes
------
 1. For RDF/XML output, use `.saveModel()` instead of output_path
 2. IDF generation includes default thermal settings from ASHRAE 90.1
 3. Geometry standardization reduces model fidelity for simulation efficiency
@@ -1500,7 +1460,6 @@ Notes
   >     Output stream for transformation logs (default: sys.stdout).
   > 
   > Returns
-  > -------
   > MoosasModel
   >     Structured spatial model with properties (More information could be found in models module):
   >     - spacesList : List[MoosasSpace] - Spatial units with thermal properties
@@ -1509,7 +1468,6 @@ Notes
   >     - weather : MoosasWeather - weather object and information
   > 
   > Examples
-  > --------
   > >>> from MoosasPy.geometry.spaceGen import CCRSpaceGeneration
   > >>> model = transform('test.obj', method=CCRSpaceGeneration)
   > >>> model.save('output.xml', fmt='xml')
@@ -1520,7 +1478,6 @@ Notes
   > >>> print(f"Total energy demand: {results['total']['cooling'] + results['total']['heating']} kWh")
   > 
   > Notes
-  > -----
   > 1. For RDF/XML output, use `.saveModel()` instead of output_path
   > 2. IDF generation includes default thermal settings from ASHRAE 90.1
   > 3. Geometry standardization reduces model fidelity for simulation efficiency
@@ -1533,7 +1490,6 @@ Notes
   >     - weather : MoosasWeather - weather object and information
   > 
   > Examples
-  > --------
   > >>> from MoosasPy.geometry.spaceGen import CCRSpaceGeneration
   > >>> model = transform('test.obj', method=CCRSpaceGeneration)
   > >>> model.save('output.xml', fmt='xml')
@@ -1544,7 +1500,6 @@ Notes
   > >>> print(f"Total energy demand: {results['total']['cooling'] + results['total']['heating']} kWh")
   > 
   > Notes
-  > -----
   > 1. For RDF/XML output, use `.saveModel()` instead of output_path
   > 2. IDF generation includes default thermal settings from ASHRAE 90.1
   > 3. Geometry standardization reduces model fidelity for simulation efficiency
@@ -1606,7 +1561,6 @@ Notes
   >     Simplify output geometry representations (default: False).
   > 
   > Returns
-  > -------
   > MoosasModel
   >     Structured spatial model with properties (More information could be found in models module):
   >     - spacesList : List[MoosasSpace] - Spatial units with thermal properties
@@ -1652,7 +1606,6 @@ Notes
   >     Vertically segment walls by building levels (default: True).
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1678,7 +1631,6 @@ Notes
   >     any input MoosasSkylight | MoosasGlazing as potential child face
   > 
   > Returns
-  > -------
   > bool
   >     True if successfully matched.
   > Returns:
@@ -1702,7 +1654,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1727,7 +1678,6 @@ Notes
   >     the faceId of the input geometry to break
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1754,7 +1704,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1787,7 +1736,6 @@ Notes
   >     if any floor faces were located (potentially) in the boundary, it could be reuse in this module
   > 
   > Returns
-  > -------
   > MoosasFloor
   >     The MooosasFloor object matched the boundary
   > Returns:
@@ -1820,7 +1768,6 @@ Notes
   >     if any floor faces were located (potentially) in the boundary, it could be reuse in this module
   > 
   > Returns
-  > -------
   > MoosasFloor
   >     The MooosasFloor object matched the boundary
   > Returns:
@@ -1843,7 +1790,6 @@ Notes
   >     which must contain a floor (voidWithFloor.floor is not None)
   > 
   > Returns
-  > -------
   > MoosasSpace | None
   >     The void object above, or None
   > Returns:
@@ -1868,7 +1814,6 @@ Notes
   >     top space
   > 
   > Returns
-  > -------
   > MoosasFloor , MoosasFloor
   >     The bottom floor and the top floor.
   > Returns:
@@ -1899,7 +1844,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1922,7 +1866,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1946,7 +1889,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1968,7 +1910,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -1990,7 +1931,6 @@ Notes
   >     any input MoosasModel
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The model for further transformation or analysis.
   > Returns:
@@ -2038,7 +1978,6 @@ Notes
   >     Third point in N-dimensional space; only the first two coordinates are used.
   > 
   > Returns
-  > -------
   > bool
   >     True if p3 is strictly to the left of the directed line from p1 to p2,
   >     False otherwise (including collinear or right-side cases).
@@ -2068,7 +2007,6 @@ Notes
   >     Third point (tip of the second vector).
   > 
   > Returns
-  > -------
   > float
   >     The signed angle in degrees between the vectors (p2 - p1) and (p3 - p2). 
   >     Positive if the rotation from v1 to v2 is counterclockwise (right-hand rule), 
@@ -2098,7 +2036,6 @@ Notes
   >     Array of vertex coordinates, where each vertex is a row with at least 2D coordinates.
   > 
   > Returns
-  > -------
   > float
   >     The angle in radians between the vector from p1 to p2 and the positive x-axis.
   > Returns:
@@ -2124,7 +2061,6 @@ Notes
   >     Third point in space.
   > 
   > Returns
-  > -------
   > bool
   >     True if the angle at v2 formed by v1, v2, and v3 is greater than 90 degrees, False otherwise.
   > Returns:
@@ -2150,7 +2086,6 @@ Notes
   >     Third point in 2D or 3D space.
   > 
   > Returns
-  > -------
   > bool
   >     True if the points are approximately collinear, False otherwise.
   > Returns:
@@ -2176,7 +2111,6 @@ Notes
   >     Query 2D point, represented as a sequence of at least two coordinates (x, y).
   > 
   > Returns
-  > -------
   > bool
   >     True if p3 lies between p1 and p2 along the x-axis (if x differs) or y-axis (if x is same), False otherwise.
   > Returns:
@@ -2204,7 +2138,6 @@ Notes
   >     The second endpoint of the second line segment, as a 2D point (x, y).
   > 
   > Returns
-  > -------
   > bool
   >     True if the two line segments intersect, False otherwise.
   > Returns:
@@ -2232,7 +2165,6 @@ Notes
   >     Index of the second vertex in the diagonal.
   > 
   > Returns
-  > -------
   > bool
   >     True if the segment between verts[ia] and verts[ib] is a valid diagonal; False otherwise.
   > Returns:
@@ -2262,7 +2194,6 @@ Notes
   >     if False, reorders for downward normal.
   > 
   > Returns
-  > -------
   > reordered_face : numpy.ndarray
   >     Array of shape (n, 3) with vertices reordered according to the specified normal direction.
   > Returns:
@@ -2288,7 +2219,6 @@ Notes
   >     If True, only the first two columns (x, y) are compared (projection on xoy plane).
   > 
   > Returns
-  > -------
   > bool
   >     True if the polygons are the same, considering point order and reverse order (with fixed first point), otherwise False.
   > Returns:
@@ -2316,7 +2246,6 @@ Notes
   >     Default is True.
   > 
   > Returns
-  > -------
   > bool
   >     True if the hole should be skipped (i.e., it fully coincides with a face and meets projection criteria),
   >     False otherwise.
@@ -2346,7 +2275,6 @@ Notes
   >     identifying a hole, and the corresponding value is a NumPy array of its vertices.
   > 
   > Returns
-  > -------
   > tuple[np.ndarray, list[np.ndarray]]
   >     A tuple containing:
   >     - indices_all: Array of merged vertices including both polygon and hole vertices in traversal order.
@@ -2380,7 +2308,6 @@ Notes
   >     referencing rows in `verts`.
   > 
   > Returns
-  > -------
   > list of np.ndarray, list of tuple of int
   >     A tuple containing two elements:
   >     - A list of arrays, each array containing indices of `verts` that form a convex polygon.
@@ -2411,7 +2338,6 @@ Notes
   >     Array of indices referring to vertices in `verts` that form the convex polygon.
   > 
   > Returns
-  > -------
   > list of np.ndarray or list of tuple of int
   >     List of sub-polygons, each represented as an array (or tuple) of vertex indices;
   >     each sub-polygon is either a triangle or a convex quadrilateral.
@@ -2452,7 +2378,6 @@ divide_lines : list of numpy.ndarray of shape (2, 3)
   >     List containing hole definitions for each face; each element is a list of holes, and each hole is a list of 3D points.
   > 
   > Returns
-  > -------
   > convex_idd : list of str
   >     Updated identifiers for the resulting convex faces, with new labels assigned for split subfaces.
   > convex_normal : list of array-like of shape (3,)
@@ -2496,7 +2421,6 @@ divide_lines : list of numpy.ndarray of shape (2, 3)
   >     If None, no holes are assumed (default is None).
   > 
   > Returns
-  > -------
   > tuple of numpy.ndarray
   >     A tuple containing two arrays:
   >     - convexFaces: numpy.ndarray of pygeos.Geometry
@@ -2532,7 +2456,6 @@ divide_lines : list of numpy.ndarray of shape (2, 3)
   >     Index into `indices` for the vertex to check if it lies within the cone.
   > 
   > Returns
-  > -------
   > bool
   >     True if the vertex `ib` lies within the cone defined by `ia` and its adjacent vertices; False otherwise.
   > Returns:
@@ -2561,7 +2484,6 @@ divide_lines : list of numpy.ndarray of shape (2, 3)
   >     Index into `verts` array for the second endpoint of the diagonal.
   > 
   > Returns
-  > -------
   > bool
   >     True if the diagonal between vertices `ia` and `ib` does not intersect any edge of the polygon 
   >     (except at endpoints) and lies entirely within the polygon; False otherwise.
@@ -2611,7 +2533,6 @@ divide_lines : list of numpy.ndarray of shape (2, 3)
   >     Minimum allowable scale for each dimension of the OBB. Default is 0.1.
   > 
   > Returns
-  > -------
   > obb_params : dict
   >     Dictionary containing the OBB parameters with keys:
   >     - 'center' (numpy.ndarray, shape (3,)): Center point of the OBB.
@@ -2646,7 +2567,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     - 'rotation' (numpy.ndarray): A 3x3 rotation matrix (as array) defining the orientation of the OBB.
   > 
   > Returns
-  > -------
   > fig : matplotlib.figure.Figure
   >     The generated 3D figure object containing the plotted points and OBB.
   > ax : mpl_toolkits.mplot3d.Axes3D
@@ -2677,7 +2597,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     The instance of the class being initialized.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return any value.
   > Returns:
@@ -2704,7 +2623,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     If True, removes isolated nodes (with no edges) from the graph before returning. Default is True.
   > 
   > Returns
-  > -------
   > graph : networkx.Graph
   >     A graph structure where nodes represent faces and spaces with associated parameters (e.g., OBB, type, area), 
   >     and edges represent spatial and semantic relationships (e.g., adjacency, glazing, shading).
@@ -2730,7 +2648,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     If True, display the figure using plt.show(). Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It saves the 3D plot to the specified file path and optionally displays it.
   > Returns:
@@ -2742,7 +2659,14 @@ ax : mpl_toolkits.mplot3d.Axes3D
 ###### <a id='encoding_graph_py_class_MoosasGraph_method_nodes'></a>`nodes`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** dict_keyiterator or dict
+- **Returns:** a view of all nodes in the graph, including their associated data.
+
+Parameters
+self : object
+    The instance of the class containing the graph attribute.
+
+Returns
+dict_keyiterator or dict
     A dictionary-like object containing all nodes with their data. Each node is returned 
     as a key-value pair where the key is the node identifier and the value is a dictionary 
     of node attributes.
@@ -2754,12 +2678,18 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     The instance of the class containing the graph attribute.
   > 
   > Returns
-  > -------
   > dict_keyiterator or dict
   >     A dictionary-like object containing all nodes with their data. Each node is returned 
   >     as a key-value pair where the key is the node identifier and the value is a dictionary 
   >     of node attributes.
   > Returns:
+  > a view of all nodes in the graph, including their associated data.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the graph attribute.
+  > 
+  > Returns
   > dict_keyiterator or dict
   >     A dictionary-like object containing all nodes with their data. Each node is returned 
   >     as a key-value pair where the key is the node identifier and the value is a dictionary 
@@ -2782,7 +2712,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     The instance of the class containing the graph attribute.
   > 
   > Returns
-  > -------
   > edges : networkx.classes.coreviews.EdgeView
   >     A view of all edges in the graph, each represented as a tuple 
   >     (u, v, data_dict), where u and v are nodes and data_dict contains 
@@ -2812,7 +2741,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     Path to the geographic data file used for generating the graph representation.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary representing the graph, where keys are node identifiers
   >     and values are lists of connected nodes (adjacency list format).
@@ -2840,7 +2768,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     Each vertex is an array-like structure (e.g., list or tuple) of coordinates.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing:
   >     - faces_with_indices (list of list of int): Faces with each vertex replaced by its unique index.
@@ -2868,7 +2795,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     Dictionary containing face data, must include 'vertex_indices' as a list or array of integers.
   > 
   > Returns
-  > -------
   > bool
   >     True if the two faces share at least two vertices, False otherwise.
   > Returns:
@@ -2915,7 +2841,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >         The object to convert. Supported types include np.ndarray, np.float32, and np.int64.
   > 
   >     Returns
-  >     -------
   >     Any
   >         The converted object in a native Python type: list for np.ndarray,
   >         float for np.float32, int for np.int64, or the result of the parent class's
@@ -2932,28 +2857,38 @@ ax : mpl_toolkits.mplot3d.Axes3D
 ###### <a id='encoding_graphIO_py_func_read_geo'></a>`read_geo`
 - **Type:** Function
 - **Parameters:** file_path: Any
-- **Returns:** None
+- **Returns:** :
+    tuple: 包含分类、编号、法向量和多边形面的信息.
 - **Comments:**
   > Function:
   > 读取.geo文件，返回分类、编号、法向量和多边形面的坐标数组.
   > Parameters:
-  > No parameter descriptions.
+  > :
+  >     file_path (str): 文件路径.
   > Returns:
-  > None
+  > :
+  >     tuple: 包含分类、编号、法向量和多边形面的信息.
 
 ---
 
 ###### <a id='encoding_graphIO_py_func_write_geo'></a>`write_geo`
 - **Type:** Function
 - **Parameters:** file_path: Any, cat: Any, idd: Any, normal: Any, faces: Any
-- **Returns:** None
+- **Returns:** :
+    None
 - **Comments:**
   > Function:
   > Write classification, ID, normal vectors, and polygon face data to a .geo file.
   > Parameters:
-  > No parameter descriptions.
+  > :
+  >     file_path (str): Path to the output .geo file.
+  >     cat (list): List of categories for each face.
+  >     idd (list): List of IDs corresponding to each face.
+  >     normal (list): List of normal vectors, where each normal is a list or tuple of three floats.
+  >     faces (list): List of faces, where each face is a list of vertices, and each vertex is a list or tuple of three coordinates.
   > Returns:
-  > None
+  > :
+  >     None
 
 ---
 
@@ -2970,7 +2905,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     Path to the XML file to be parsed.
   > 
   > Returns
-  > -------
   > xml.etree.ElementTree.Element
   >     Root element of the parsed XML tree.
   > Returns:
@@ -2994,7 +2928,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     The data to write to the file, expected to be in ADJSON format.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -3006,7 +2939,14 @@ ax : mpl_toolkits.mplot3d.Axes3D
 ###### <a id='encoding_graphIO_py_func_read_adjson'></a>`read_adjson`
 - **Type:** Function
 - **Parameters:** file_path: Any
-- **Returns:** str or None
+- **Returns:** it as a string.
+
+Parameters
+file_path : str
+    Path to the file to be read. Should be a valid file path accessible by the system.
+
+Returns
+str or None
     The content of the file as a string if successful, otherwise None if an error occurs.
 - **Comments:**
   > Function:
@@ -3016,10 +2956,16 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     Path to the file to be read. Should be a valid file path accessible by the system.
   > 
   > Returns
-  > -------
   > str or None
   >     The content of the file as a string if successful, otherwise None if an error occurs.
   > Returns:
+  > it as a string.
+  > 
+  > Parameters
+  > file_path : str
+  >     Path to the file to be read. Should be a valid file path accessible by the system.
+  > 
+  > Returns
   > str or None
   >     The content of the file as a string if successful, otherwise None if an error occurs.
 
@@ -3044,7 +2990,6 @@ ax : mpl_toolkits.mplot3d.Axes3D
   >     it will be created along with any necessary parent directories.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It writes two JSON files, 'nodes.json' and 'edges.json',
   >     to the specified output directory.
@@ -3058,14 +3003,17 @@ ax : mpl_toolkits.mplot3d.Axes3D
 ###### <a id='encoding_graphIO_py_func_json_to_graph'></a>`json_to_graph`
 - **Type:** Function
 - **Parameters:** input_dir: Any
-- **Returns:** None
+- **Returns:** :
+    nx.Graph: 重建的NetworkX图对象
 - **Comments:**
   > Function:
   > 从JSON文件读取并重建图数据
   > Parameters:
-  > No parameter descriptions.
+  > :
+  >     input_dir (str): JSON文件所在的目录路径
   > Returns:
-  > None
+  > :
+  >     nx.Graph: 重建的NetworkX图对象
 
 ---
 
@@ -3139,7 +3087,6 @@ quad_normals : list of numpy.ndarray
   >     when paired with overlapping lines at different heights.
   > 
   > Returns
-  > -------
   > quad_faces : list of numpy.ndarray
   >     A list of quadrilateral faces, each represented as a 4x3 numpy array containing 
   >     the four corner points in 3D space.
@@ -3202,7 +3149,6 @@ quad_normals : list of numpy.ndarray
   >     Must have the same length as `listToGroup`.
   > 
   > Returns
-  > -------
   > list of list
   >     A 2-dimensional list where each sublist contains elements from `listToGroup`
   >     that correspond to the same (or parallel) normal vector. The grouping considers
@@ -3230,7 +3176,6 @@ quad_normals : list of numpy.ndarray
   >     will be merged into a single group.
   > 
   > Returns
-  > -------
   > list of list
   >     A list of lists where each sublist contains the union of originally connected sequences 
   >     (i.e., sequences that had overlapping elements are combined).
@@ -3262,7 +3207,6 @@ quad_normals : list of numpy.ndarray
   >     Must have the same length as `listToGroup`.
   > 
   > Returns
-  > -------
   > list of list
   >     A 2-dimensional list where each sublist contains elements from `listToGroup` that are determined to be collinear
   >     based on their normal vectors and spatial alignment (proximity along the direction of the normal).
@@ -3294,7 +3238,6 @@ quad_normals : list of numpy.ndarray
   >     The top elevation level for the new walls. If not provided, it is calculated as the maximum of (wall.toplevel + wall.topoffset) across all walls.
   > 
   > Returns
-  > -------
   > list[MoosasWall]
   >     A list of new MoosasWall objects created from sorted unique coordinates and assigned glazing elements, bounded by the specified or inferred top and bottom levels.
   > Returns:
@@ -3318,7 +3261,6 @@ quad_normals : list of numpy.ndarray
   >     Second wall geometry to compare.
   > 
   > Returns
-  > -------
   > bool
   >     True if the walls overlap based on coordinate ordering and spatial proximity, False otherwise.
   > Returns:
@@ -3343,7 +3285,6 @@ quad_normals : list of numpy.ndarray
   >     are removed. Faces from removed levels are reassigned to the preceding level.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The modified model with duplicated levels removed. Faces that were on removed levels 
   >     are offset and assigned to the nearest lower level. The levelList is updated accordingly.
@@ -3371,7 +3312,6 @@ quad_normals : list of numpy.ndarray
   >     of duplicated faces is removed, and differences are added as new faces.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The modified model with duplicated faces removed or split to resolve overlaps. 
   >     The operation is performed level by level, and face containment is addressed 
@@ -3399,7 +3339,6 @@ quad_normals : list of numpy.ndarray
   >     within each level, and duplicated walls are removed from the wallList.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model container with duplicated walls removed. One of each pair of duplicated walls
   >     is dissolved into another and then removed from the wallList.
@@ -3426,7 +3365,6 @@ quad_normals : list of numpy.ndarray
   >     contains the walls to be processed, and `levelList` is used to group walls by level.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The modified model with overlapping walls removed and replaced by partitioned 
   >     non-overlapping wall segments. The `wallList` is updated in place to reflect 
@@ -3453,7 +3391,6 @@ quad_normals : list of numpy.ndarray
   >     will be removed. Invalid walls that are geometrically coincident with valid walls below them will be dissolved into those walls.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated MoosasContainer object with invalid walls removed and appropriate walls merged.
   > Returns:
@@ -3476,7 +3413,6 @@ quad_normals : list of numpy.ndarray
   >     after triangulation and conversion via force_2d().
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model with invalid faces removed from the faceList.
   > Returns:
@@ -3501,7 +3437,6 @@ quad_normals : list of numpy.ndarray
   >     and merged; original walls are removed and merged versions are added.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The modified model with co-planar walls merged. The `wallList` is updated by removing redundant co-planar faces
   >     and retaining the merged faces.
@@ -3529,7 +3464,6 @@ quad_normals : list of numpy.ndarray
   >     The normal vector of each face is accessed via the `normal` attribute.
   > 
   > Returns
-  > -------
   > tuple of (np.ndarray[MoosasElement], np.ndarray[MoosasElement])
   >     A tuple containing two arrays:
   >     - The first array contains the merged, non-redundant MoosasElement objects after coplanar faces have been dissolved.
@@ -3563,7 +3497,6 @@ quad_normals : list of numpy.ndarray
   >     and represented in 2D projection. The container will be modified in place as walls are split.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     A new MoosasContainer instance containing the original walls broken into minimal segments
   >     resulting from intersection calculations. The segmentation is performed recursively and
@@ -3592,7 +3525,6 @@ quad_normals : list of numpy.ndarray
   >     from the same or adjacent levels.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The input model with updated face divisions where overlapping faces have been split into minimal faces
   >     to resolve horizontal intersections. The modification is done in place, and the same model object is returned.
@@ -3621,7 +3553,6 @@ quad_normals : list of numpy.ndarray
   >     The edge used as a splitter; defines the boundary for splitting the face.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing:
   >     - innerFace (MoosasFace): The part of the face intersecting with the edge.
@@ -3652,7 +3583,6 @@ quad_normals : list of numpy.ndarray
   >     `searchBy` (for querying walls by property) and `overlapEdge` (for checking geometric edge overlap).
   > 
   > Returns
-  > -------
   > model : object
   >     The modified model object with invalid walls removed or dissolved into neighboring walls.
   >     Walls that fail validation are either deleted or merged, and the updated wallList is returned within the model.
@@ -3680,7 +3610,6 @@ quad_normals : list of numpy.ndarray
   >     A list of 2D geometric representations of walls (typically linestrings) used for intersection testing.
   > 
   > Returns
-  > -------
   > list
   >     A list of wall objects resulting from breaking the input walls at detected intersection points.
   >     If no intersections are found, returns the original walls. If breaks occur, recursively processes
@@ -3733,7 +3662,6 @@ quad_normals : list of numpy.ndarray
   >     Maximum recursion depth allowed to prevent infinite traversal.
   > 
   > Returns
-  > -------
   > list of TopoNode
   >     A list of nodes representing the path from the input node to an exit point, including both ends. Returns empty list if no path is found.
   > Returns:
@@ -3757,7 +3685,6 @@ quad_normals : list of numpy.ndarray
   >     List of nodes not yet assigned to any boundary. These nodes are candidates for splitting existing boundaries.
   > 
   > Returns
-  > -------
   > list of TopoBound
   >     A list of simplified, non-overlapping boundary objects resulting from recursive subdivision by internal nodes.
   > Returns:
@@ -3783,7 +3710,6 @@ quad_normals : list of numpy.ndarray
   >     they are converted internally to TopoBound objects.
   > 
   > Returns
-  > -------
   > list of TopoBound
   >     A list of refined boundary objects resulting from recursive subdivision by eligible edges.
   > Returns:
@@ -3809,7 +3735,6 @@ quad_normals : list of numpy.ndarray
   >     These edges are typically not yet part of any boundary and represent internal connections or potential splits.
   > 
   > Returns
-  > -------
   > list[TopoBound]
   >     A list of decomposed boundary objects resulting from recursive subdivision. 
   >     The output contains only minimal boundaries (i.e., those without any internal edges) and any newly detected inner rings.
@@ -3835,7 +3760,6 @@ quad_normals : list of numpy.ndarray
   >     The building level at which to retrieve the network.
   > 
   > Returns
-  > -------
   > list[pygeos.Geometry]
   >     A list of pygeos Geometry objects representing the outer boundaries of each network component.
   > Returns:
@@ -3859,7 +3783,6 @@ quad_normals : list of numpy.ndarray
   >     The building level at which to compute the closed contours.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model with recorded boundary information from the contour calculation.
   > Returns:
@@ -3883,7 +3806,6 @@ quad_normals : list of numpy.ndarray
   >     The container model to which boundary edge lists will be added.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model with boundary edge lists appended to its boundaryList attribute.
   > Returns:
@@ -3910,7 +3832,6 @@ quad_normals : list of numpy.ndarray
   >     Air walls are added to represent internal divisions, and original edges are replaced with new constructed edges.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model with validated and potentially subdivided edges, newly added air walls (if applicable),
   >     and remaining unassigned walls marked in `wall_remain`.
@@ -3942,7 +3863,6 @@ quad_normals : list of numpy.ndarray
   >     If True and the object is a TopoBound (area), fill the area with the same color. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It generates a matplotlib plot as a side effect.
   > Returns:
@@ -3990,7 +3910,6 @@ quad_normals : list of numpy.ndarray
   >     The building level (elevation) at which to perform the closed contour calculation.
   > 
   > Returns
-  > -------
   > MoosasModel
   >     The input model updated with detected boundary information at the specified level.
   > Returns:
@@ -4024,7 +3943,6 @@ quad_normals : list of numpy.ndarray
   >     Maximum depth to search from the current node. Default is geom.PATH_MAX_DEPTH.
   > 
   > Returns
-  > -------
   > list
   >     A list of nodes representing the path from `node` to a node in `end`, 
   >     in reverse order (from end to start). Returns empty list if no path is found 
@@ -4056,7 +3974,6 @@ quad_normals : list of numpy.ndarray
   >     and ends at the last node. This line is used to divide the linerring into two parts.
   > 
   > Returns
-  > -------
   > tuple of list
   >     A tuple containing two lists: linerring1 and linerring2. These represent the two resulting 
   >     rings after splitting the original linerring along the splitline. The splitline is included 
@@ -4084,7 +4001,6 @@ quad_normals : list of numpy.ndarray
   >     List of point geometries (e.g., PyGEOS points) corresponding to node locations.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A polygon geometry constructed from the ordered sequence of points.
   > Returns:
@@ -4111,7 +4027,6 @@ quad_normals : list of numpy.ndarray
   >     dimensional properties.
   > 
   > Returns
-  > -------
   > list of int
   >     Filtered list of wall indices with invalid, zero-length, duplicate, and 
   >     isolated walls removed.
@@ -4144,7 +4059,6 @@ angle_list : list of numpy.ndarray
   >     are points (e.g., coordinates or identifiers) representing connections.
   > 
   > Returns
-  > -------
   > location_list : list
   >     List of unique points (nodes) extracted from the second element of each tuple in vec_list.
   > node_list : list of numpy.ndarray
@@ -4179,7 +4093,6 @@ angle_list : list of numpy.ndarray
   >     Nodes with more than one connection are considered eligible for grouping.
   > 
   > Returns
-  > -------
   > list of list
   >     A list of groups, where each group is a list of indices representing connected nodes.
   > Returns:
@@ -4208,7 +4121,6 @@ angle_list : list of numpy.ndarray
   >     For each node, a list of angles (in radians) to its neighboring nodes, aligned with node_list.
   > 
   > Returns
-  > -------
   > list of list of list of int
   >     A list corresponding to each node group. Each element is a list of closed loops (sub-boundaries),
   >     where each loop is represented as a list of node indices forming an outer or inner boundary.
@@ -4243,7 +4155,6 @@ angle_list : list of numpy.ndarray
   >     a given region.
   > 
   > Returns
-  > -------
   > list of list of int
   >     Refined list of boundary node sequences after iterative splitting; each inner list is a 
   >     resulting polygon boundary with inserted nodes, ensuring no eligible interior nodes remain.
@@ -4271,7 +4182,6 @@ angle_list : list of numpy.ndarray
   >     List of tuples, each containing node indices that define a group of connected nodes.
   > 
   > Returns
-  > -------
   > list of array_like
   >     A list of divided boundary edge vectors resulting from the grouping and iteration.
   > Returns:
@@ -4302,7 +4212,6 @@ angle_list : list of numpy.ndarray
   >     and a `boundaryList` attribute (list to which constructed boundaries are appended).
   > 
   > Returns
-  > -------
   > model : object
   >     The input model object with updated `boundaryList` containing lists of wall elements 
   >     representing each detected boundary.
@@ -4331,7 +4240,6 @@ angle_list : list of numpy.ndarray
   >     to extract its 2D geometric representation using `force_2d()`.
   > 
   > Returns
-  > -------
   > tuple of (numpy.ndarray, list of int)
   >     A tuple containing:
   >     - vec_list: A numpy array of shape (N, 3) where each row contains 
@@ -4363,7 +4271,6 @@ angle_list : list of numpy.ndarray
   >     List of two elements representing the second geometric node to check for overlap in geo1_node.
   > 
   > Returns
-  > -------
   > bool
   >     True if the two nodes are adjacent in geo1_node, False otherwise.
   > Returns:
@@ -4395,7 +4302,6 @@ angle_list : list of numpy.ndarray
   >     A temporary list storing the current group of connected nodes during traversal.
   > 
   > Returns
-  > -------
   > list
   >     Updated list of node groups, where each group is a list of connected nodes.
   > Returns:
@@ -4454,7 +4360,6 @@ angle_list : list of numpy.ndarray
   >     'raise' throws a GeometryError.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -4477,7 +4382,6 @@ angle_list : list of numpy.ndarray
   >     If it is a PyGEOS geometry, coordinates are extracted using `pygeos.get_coordinates` with Z included.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     A 2D NumPy array of shape (N, 3) containing the processed (x, y, z) coordinates of the face,
   >     with duplicate consecutive points removed and missing Z-coordinates filled with 0.
@@ -4506,7 +4410,6 @@ angle_list : list of numpy.ndarray
   >     of inner hole coordinates.
   > 
   > Returns
-  > -------
   > str or None
   >     Returns a string describing the validation error if an invalid condition 
   >     (e.g., self-intersection) is found; otherwise, returns None if the geometry is valid.
@@ -4530,7 +4433,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the boundary and holes attributes.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A PyGEOS geometry representing the polygon formed by the boundary and optional holes.
   > Returns:
@@ -4542,7 +4444,15 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasGeometry_method_boundary'></a>`boundary`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** pygeos.Geometry
+- **Returns:** a LinearRing geometry representing the boundary of the face
+using the pygeos.linearrings function applied to the internal face data.
+
+Parameters
+self : object
+    The instance of the class containing the `__face` attribute.
+
+Returns
+pygeos.Geometry
     A LinearRing geometry representing the boundary of the face.
 - **Comments:**
   > Function:
@@ -4552,10 +4462,17 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `__face` attribute.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A LinearRing geometry representing the boundary of the face.
   > Returns:
+  > a LinearRing geometry representing the boundary of the face
+  > using the pygeos.linearrings function applied to the internal face data.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the `__face` attribute.
+  > 
+  > Returns
   > pygeos.Geometry
   >     A LinearRing geometry representing the boundary of the face.
 
@@ -4576,7 +4493,6 @@ angle_list : list of numpy.ndarray
   >     attributes `__normal` (with a `geometry` attribute) and `flip` (boolean).
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The geometry of the normal vector. If `self.flip` is True, returns the negated
   >     normal's geometry; otherwise, returns the original normal's geometry.
@@ -4606,7 +4522,11 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasGeometry_method_category'></a>`category`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** int
+- **Returns:** the category of the surface as an integer, where each value represents 
+a specific type of surface or element (e.g., opaque, translucent, shading, etc.).
+
+Returns
+int
     The category code:
     - -2: Ignore faces (excluded from calculations)
     - -1: Shading faces (included as shading elements)
@@ -4623,6 +4543,10 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
+  > the category of the surface as an integer, where each value represents 
+  > a specific type of surface or element (e.g., opaque, translucent, shading, etc.).
+  > 
+  > Returns
   > int
   >     The category code:
   >     - -2: Ignore faces (excluded from calculations)
@@ -4653,7 +4577,6 @@ angle_list : list of numpy.ndarray
   >     Default is None.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -4663,7 +4586,14 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasGeometry_method_holes'></a>`holes`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** list of pygeos.Geometry
+- **Returns:** a list of hole geometries in the object, converted to linearrings using pygeos.
+
+Parameters
+self : object
+    The instance of the class containing the private attribute __holes.
+
+Returns
+list of pygeos.Geometry
     A list of pygeos Geometry objects representing the holes as linearrings.
 - **Comments:**
   > Function:
@@ -4673,10 +4603,16 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the private attribute __holes.
   > 
   > Returns
-  > -------
   > list of pygeos.Geometry
   >     A list of pygeos Geometry objects representing the holes as linearrings.
   > Returns:
+  > a list of hole geometries in the object, converted to linearrings using pygeos.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the private attribute __holes.
+  > 
+  > Returns
   > list of pygeos.Geometry
   >     A list of pygeos Geometry objects representing the holes as linearrings.
 
@@ -4709,6 +4645,9 @@ angle_list : list of numpy.ndarray
   > Function:
   > Initialize a new instance with model, geometry, and optional
   > Parameters:
+  > for shading and glazing.
+  > 
+  > Parameters
   > model : MoosasContainer
   >     The container model that holds the geometry and other elements.
   > faceId : str or list of str or numpy.ndarray of str or MoosasGeometry or list of MoosasGeometry or numpy.ndarray of MoosasGeometry
@@ -4727,7 +4666,6 @@ angle_list : list of numpy.ndarray
   >     Unique identifier for the instance; if not provided, a 6-character code is generated.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -4795,7 +4733,11 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasElement_method_holes'></a>`holes`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** pygeos.Geometry or numpy.ndarray of pygeos.Geometry
+- **Returns:** a flattened list of hole geometries extracted from each polygon 
+in the internal geometries array. Each hole is represented as a pygeos Geometry object.
+
+Returns
+pygeos.Geometry or numpy.ndarray of pygeos.Geometry
     A list or array containing the hole geometries from all polygons.
 - **Comments:**
   > Function:
@@ -4803,6 +4745,10 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
+  > a flattened list of hole geometries extracted from each polygon 
+  > in the internal geometries array. Each hole is represented as a pygeos Geometry object.
+  > 
+  > Returns
   > pygeos.Geometry or numpy.ndarray of pygeos.Geometry
   >     A list or array containing the hole geometries from all polygons.
 
@@ -4904,7 +4850,6 @@ angle_list : list of numpy.ndarray
   >     - `area3d(faces)` method: computes the 3D area of given faces.
   > 
   > Returns
-  > -------
   > float
   >     The Window-to-Wall Ratio (WWR), defined as the ratio of projected glazing area 
   >     to the total projected wall surface area.
@@ -4918,7 +4863,20 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasElement_method_firstFaceId'></a>`firstFaceId`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** scalar or int or any
+- **Returns:** the first face ID from the object, which can accelerate calculations 
+and prevent errors in contexts where only a single face ID is expected. 
+This is particularly useful for objects containing only one face, such as 
+MoosasGlazing, MoosasSkylight, or MoosasFace, and ensures compatibility 
+with functions like `searchBy` in `utils.tools` that expect a single attribute.
+
+Parameters
+self : object
+    The instance of the class containing the `faceId` attribute. 
+    It is expected to have a `faceId` attribute which is either 
+    a scalar value or a numpy ndarray.
+
+Returns
+scalar or int or any
     The first face ID. If `faceId` is not a numpy array, returns `self.faceId`. 
     Otherwise, returns the first element of `self.faceId` (i.e., `self.faceId[0]`).
 - **Comments:**
@@ -4931,11 +4889,23 @@ angle_list : list of numpy.ndarray
   >     a scalar value or a numpy ndarray.
   > 
   > Returns
-  > -------
   > scalar or int or any
   >     The first face ID. If `faceId` is not a numpy array, returns `self.faceId`. 
   >     Otherwise, returns the first element of `self.faceId` (i.e., `self.faceId[0]`).
   > Returns:
+  > the first face ID from the object, which can accelerate calculations 
+  > and prevent errors in contexts where only a single face ID is expected. 
+  > This is particularly useful for objects containing only one face, such as 
+  > MoosasGlazing, MoosasSkylight, or MoosasFace, and ensures compatibility 
+  > with functions like `searchBy` in `utils.tools` that expect a single attribute.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the `faceId` attribute. 
+  >     It is expected to have a `faceId` attribute which is either 
+  >     a scalar value or a numpy ndarray.
+  > 
+  > Returns
   > scalar or int or any
   >     The first face ID. If `faceId` is not a numpy array, returns `self.faceId`. 
   >     Otherwise, returns the first element of `self.faceId` (i.e., `self.faceId[0]`).
@@ -4955,7 +4925,6 @@ angle_list : list of numpy.ndarray
   >     List of glazing element IDs (Uid) to search for. Can be a mix of types that is converted to a flat list.
   > 
   > Returns
-  > -------
   > list of MoosasGlazing or MoosasSkylight
   >     A list of glazing objects (either MoosasGlazing or MoosasSkylight instances) matching the provided IDs.
   > Returns:
@@ -4978,7 +4947,6 @@ angle_list : list of numpy.ndarray
   >     If a single integer is provided, it will be treated as a list with one element.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the internal `__geometries` attribute in place.
   > Returns:
@@ -5002,7 +4970,6 @@ angle_list : list of numpy.ndarray
   >     of geometry objects that each support assignment to a `delete` attribute.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -5040,7 +5007,6 @@ angle_list : list of numpy.ndarray
   >     based on the bounding box of all faces. Default is False.
   > 
   > Returns
-  > -------
   > list of pygeos.Geometry
   >     A list of 2D geometries representing the UV-projected faces. If `uniform` is True,
   >     the coordinates are scaled to the unit square; otherwise, they are in raw UV space.
@@ -5068,7 +5034,6 @@ angle_list : list of numpy.ndarray
   >     of the input faces. Default is False.
   > 
   > Returns
-  > -------
   > list of pygeos.Geometry
   >     A list of geometries representing the UV-projected glazing faces. If `uniform` is True, 
   >     the coordinates are normalized; otherwise, they are in raw UV space.
@@ -5108,7 +5073,6 @@ angle_list : list of numpy.ndarray
   >     supported by pygeos representing a 2D or 3D polygonal face.
   > 
   > Returns
-  > -------
   > np.ndarray
   >     A 1D numpy array of shape (3,) containing the x, y, and z coordinates of the centroid, 
   >     computed as the mean of the face's vertex coordinates.
@@ -5134,7 +5098,6 @@ angle_list : list of numpy.ndarray
   >     be set to the current instance.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -5175,7 +5138,6 @@ angle_list : list of numpy.ndarray
   >     list of edge strings, and `getWeightCenter` should return the center point.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the current instance in place by merging geometries, 
   >     adjusting offset and level, flipping normals if necessary, and adding 
@@ -5251,7 +5213,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes the detailed geometric coordinates in the XML output (default is False).
   > 
   > Returns
-  > -------
   > xml.etree.ElementTree.Element
   >     An XML Element representing the MoosasFace object with attributes such as Uid, faceId,
   >     level, offset, area, glazingId, height, normal, external, space, and neighbor edges.
@@ -5296,7 +5257,6 @@ angle_list : list of numpy.ndarray
   >     Unique identifier for the face. Generated if not provided.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -5320,7 +5280,6 @@ angle_list : list of numpy.ndarray
   >     Model container that holds the built data and manages elements.
   > 
   > Returns
-  > -------
   > MoosasFace
   >     An instance of MoosasFace initialized with data from elementDict and associated with the given model.
   > Returns:
@@ -5342,7 +5301,6 @@ angle_list : list of numpy.ndarray
   >     Placeholder argument for consistency; has no effect on the operation.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The input geometry converted to 2D.
   > Returns:
@@ -5368,7 +5326,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes geometry information in the XML output; default is False.
   > 
   > Returns
-  > -------
   > face_xml : Element
   >     The XML element representing the face, possibly including geometry based on writeGeometry flag.
   > Returns:
@@ -5392,7 +5349,6 @@ angle_list : list of numpy.ndarray
   >     Identifier for the wall to be dissolved. Can be a name (string) or index (integer).
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value but raises an exception when called.
   > Returns:
@@ -5415,7 +5371,6 @@ angle_list : list of numpy.ndarray
   >     Must have methods `force_2d()` and attribute `elevation` defined.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A 3D geometry created by converting the 2D forced geometry to 3D using the given elevation.
   > Returns:
@@ -5455,7 +5410,6 @@ angle_list : list of numpy.ndarray
   >     Unique identifier for the skylight. If not provided, it is generated based on `faceId`.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -5475,7 +5429,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `normal` attribute.
   > 
   > Returns
-  > -------
   > Vector
   >     A Vector object created from the `normal` attribute of the instance.
   > Returns:
@@ -5497,7 +5450,6 @@ angle_list : list of numpy.ndarray
   >     The face object to which the glazing will be added.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -5523,7 +5475,6 @@ angle_list : list of numpy.ndarray
   >     If True, geometry information will be included in the XML output, default is False.
   > 
   > Returns
-  > -------
   > xml_element : xml.etree.ElementTree.Element
   >     The XML element representing the skylight, with parent face UID and shading ID as sub-elements.
   > Returns:
@@ -5563,7 +5514,6 @@ angle_list : list of numpy.ndarray
   >     Unique identifier for the wall. If not provided, generated based on faceId.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -5585,7 +5535,6 @@ angle_list : list of numpy.ndarray
   >     Model container to which the element belongs.
   > 
   > Returns
-  > -------
   > MoosasWall
   >     A new MoosasWall instance initialized from the provided dictionary and model.
   > Returns:
@@ -5615,7 +5564,6 @@ angle_list : list of numpy.ndarray
   >     If True, creates an air boundary with glazing; if False, creates a standard wall. Default is False.
   > 
   > Returns
-  > -------
   > wall : cls
   >     An instance of the class (e.g., Wall) created from the projected geometry and added to the model.
   > Returns:
@@ -5642,7 +5590,6 @@ angle_list : list of numpy.ndarray
   >     A single point or a list of pygeos geometry points where the wall should be broken.
   > 
   > Returns
-  > -------
   > list
   >     A list of new wall objects (type determined by `cls`) created by breaking the original wall at the specified points.
   >     If insufficient break points are provided, returns a list containing the original unbroken wall.
@@ -5675,7 +5622,6 @@ angle_list : list of numpy.ndarray
   >     The model container that holds the glazing list and other contextual data.
   > 
   > Returns
-  > -------
   > list[MoosasWall]
   >     A list of newly created wall segments formed by partitioning at the given break points,
   >     with glazing elements appropriately reassigned based on spatial containment.
@@ -5705,7 +5651,6 @@ angle_list : list of numpy.ndarray
   >     attribute should be an iterable of objects with `toplevel`, `topoffset`, `level`, and `offset` attributes.
   > 
   > Returns
-  > -------
   > float or int
   >     The calculated height as the difference between the highest top and lowest bottom position.
   > Returns:
@@ -5732,7 +5677,6 @@ angle_list : list of numpy.ndarray
   >     constant for precision control.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the instance attributes
   >     `__botProjection` and `__topProjection` by setting them to lists of projected
@@ -5762,7 +5706,6 @@ angle_list : list of numpy.ndarray
   >     if False, return the 2D representation of the specified projection (top or bottom).
   > 
   > Returns
-  > -------
   > pygeos.Geometry or None
   >     A 2D geometric object representing the projected line, point, or polygon;
   >     returns None if the projection cannot be computed.
@@ -5791,7 +5734,6 @@ angle_list : list of numpy.ndarray
   >     If True, geometry information is included in the XML (default is False).
   > 
   > Returns
-  > -------
   > xml.etree.ElementTree.Element
   >     The XML element representing the wall, with attributes such as length, 
   >     force2d coordinates, toplevel, and topoffset converted to inches.
@@ -5816,7 +5758,6 @@ angle_list : list of numpy.ndarray
   >     it is converted into a list for uniform processing.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -5840,7 +5781,6 @@ angle_list : list of numpy.ndarray
   >     Must have methods `force_2d`, `level`, `offset`, `toplevel`, and `topoffset`.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A 3D pygeos polygon representing the vertical extrusion of the glazing element,
   >     constructed from bottom and top boundary coordinates.
@@ -5884,7 +5824,6 @@ angle_list : list of numpy.ndarray
   >     Unique identifier for the glazing. If not provided, it is generated based on faceId.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -5914,7 +5853,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes an air boundary; defaults to False.
   > 
   > Returns
-  > -------
   > gls : cls or None
   >     An instance of the class created from the projection, or None if the input line is too short.
   > Returns:
@@ -5938,7 +5876,6 @@ angle_list : list of numpy.ndarray
   >     If True, return as a 2D region. Default is False.
   > 
   > Returns
-  > -------
   > object
   >     A 2D representation of the geometry, type depends on implementation in parent class.
   > Returns:
@@ -5964,7 +5901,6 @@ angle_list : list of numpy.ndarray
   >     If True, geometry information will be included in the XML output. Default is False.
   > 
   > Returns
-  > -------
   > xml_element : xml.etree.ElementTree.Element
   >     The XML element representing the glazing, with additional subelements for 'parentFace' and 'shadingid'.
   > Returns:
@@ -5992,7 +5928,6 @@ angle_list : list of numpy.ndarray
   >     The input may be a nested list, which will be flattened using mixItemListToList.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -6016,7 +5951,6 @@ angle_list : list of numpy.ndarray
   >     Model container used for creating MoosasFace instances.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with MoosasFace objects created from the input dictionary.
   > Returns:
@@ -6054,7 +5988,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the face attribute.
   > 
   > Returns
-  > -------
   > float
   >     The level value of the first face in the face list.
   > Returns:
@@ -6077,7 +6010,6 @@ angle_list : list of numpy.ndarray
   >     a collection of objects each having an `offset` property.
   > 
   > Returns
-  > -------
   > float
   >     The mean value of the `offset` attribute from all faces, converted to a Python float.
   > Returns:
@@ -6089,7 +6021,14 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasFloor_method_glazingId'></a>`glazingId`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** list of str
+- **Returns:** a concatenated list of glazing IDs by iterating over each face in the object's `face` attribute and collecting their `glazingId` values.
+
+Parameters
+self : object
+    The instance of the class containing the `face` attribute, which is expected to be an iterable of objects each having a `glazingId` property.
+
+Returns
+list of str
     A list of glazing IDs extracted from each face.
 - **Comments:**
   > Function:
@@ -6099,10 +6038,16 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `face` attribute, which is expected to be an iterable of objects each having a `glazingId` property.
   > 
   > Returns
-  > -------
   > list of str
   >     A list of glazing IDs extracted from each face.
   > Returns:
+  > a concatenated list of glazing IDs by iterating over each face in the object's `face` attribute and collecting their `glazingId` values.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the `face` attribute, which is expected to be an iterable of objects each having a `glazingId` property.
+  > 
+  > Returns
   > list of str
   >     A list of glazing IDs extracted from each face.
 
@@ -6122,7 +6067,6 @@ angle_list : list of numpy.ndarray
   >     of objects each having a `glazingElement` property.
   > 
   > Returns
-  > -------
   > list of MoosasSkylight
   >     A list containing all glazing elements extracted from each face in `self.face`.
   > Returns:
@@ -6144,7 +6088,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing a list of face objects, each with a `getWeightCenter` method.
   > 
   > Returns
-  > -------
   > np.ndarray
   >     A 1D numpy array representing the mean coordinates (center) across all face centers.
   > Returns:
@@ -6156,7 +6099,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasFloor_method_force_2d'></a>`force_2d`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** pygeos.Geometry
+- **Returns:** a 2D geometry.
+
+Returns
+pygeos.Geometry
     A single 2D geometry representing the union of all faces. If the union fails,
     a multipolygon composed of the individual 2D faces is returned instead.
 - **Comments:**
@@ -6168,11 +6114,13 @@ angle_list : list of numpy.ndarray
   >     Each face must have a `force_2d` method that returns a 2D geometry.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A single 2D geometry representing the union of all faces. If the union fails,
   >     a multipolygon composed of the individual 2D faces is returned instead.
   > Returns:
+  > a 2D geometry.
+  > 
+  > Returns
   > pygeos.Geometry
   >     A single 2D geometry representing the union of all faces. If the union fails,
   >     a multipolygon composed of the individual 2D faces is returned instead.
@@ -6196,7 +6144,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes geometric data in the XML output (default is False).
   > 
   > Returns
-  > -------
   > ET.Element
   >     An XML element with the specified tag containing face UIDs as text subelements.
   > Returns:
@@ -6222,7 +6169,6 @@ angle_list : list of numpy.ndarray
   >     List of MoosasWall objects that form the boundary. Must contain at least 3 walls.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -6253,7 +6199,6 @@ angle_list : list of numpy.ndarray
   >     - get_polygon (callable): Method to convert a list of points into a polygon.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the instance's
   >     `__botBound` and `__topBound` attributes in place and updates the orientation
@@ -6281,7 +6226,6 @@ angle_list : list of numpy.ndarray
   >     Model object passed to the creation of individual MoosasWall instances.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class, initialized with a list of MoosasWall objects created from the input dictionary.
   > Returns:
@@ -6305,7 +6249,6 @@ angle_list : list of numpy.ndarray
   >     The sub-boundary geometry to subtract from the main edge. Must fully overlap with the 2D projection of mainEdge.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The resulting geometry after subtracting subBoundary from mainEdge.
   > Returns:
@@ -6330,7 +6273,6 @@ angle_list : list of numpy.ndarray
   >     A list of wall objects to be matched against the boundary edges. Must not be empty.
   > 
   > Returns
-  > -------
   > cls
   >     An instance of the class (typically a collection of walls) constructed from the valid walls 
   >     that match the boundary edges or newly created walls where no match was found.
@@ -6353,7 +6295,6 @@ angle_list : list of numpy.ndarray
   > None
   > 
   > Returns
-  > -------
   > object
   >     The parent object of the first element in the wall list.
   > Returns:
@@ -6365,7 +6306,17 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasEdge_method_level'></a>`level`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** float
+- **Returns:** the minimum level value computed across all wall objects 
+contained in the instance's `wall` attribute.
+
+Parameters
+self : object
+    The instance of the class containing the `wall` attribute, which 
+    is expected to be an iterable of objects each having a `level` 
+    attribute.
+
+Returns
+float
     The minimum level value from the `level` attributes of all walls.
 - **Comments:**
   > Function:
@@ -6377,10 +6328,19 @@ angle_list : list of numpy.ndarray
   >     attribute.
   > 
   > Returns
-  > -------
   > float
   >     The minimum level value from the `level` attributes of all walls.
   > Returns:
+  > the minimum level value computed across all wall objects 
+  > contained in the instance's `wall` attribute.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the `wall` attribute, which 
+  >     is expected to be an iterable of objects each having a `level` 
+  >     attribute.
+  > 
+  > Returns
   > float
   >     The minimum level value from the `level` attributes of all walls.
 
@@ -6400,7 +6360,6 @@ angle_list : list of numpy.ndarray
   >     of wall objects each having a `toplevel` property.
   > 
   > Returns
-  > -------
   > float
   >     The maximum value of the `toplevel` property across all walls in `self.wall`.
   > Returns:
@@ -6412,7 +6371,16 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasEdge_method_elevation'></a>`elevation`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** float
+- **Returns:** the average elevation value computed from the `elevation` 
+attribute of each wall in the `self.wall` collection.
+
+Parameters
+self : object
+    The instance of the class containing the `wall` attribute, which is 
+    expected to be a collection of objects each having an `elevation` property.
+
+Returns
+float
     The mean elevation of all walls in the collection.
 - **Comments:**
   > Function:
@@ -6423,10 +6391,18 @@ angle_list : list of numpy.ndarray
   >     expected to be a collection of objects each having an `elevation` property.
   > 
   > Returns
-  > -------
   > float
   >     The mean elevation of all walls in the collection.
   > Returns:
+  > the average elevation value computed from the `elevation` 
+  > attribute of each wall in the `self.wall` collection.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the `wall` attribute, which is 
+  >     expected to be a collection of objects each having an `elevation` property.
+  > 
+  > Returns
   > float
   >     The mean elevation of all walls in the collection.
 
@@ -6448,7 +6424,6 @@ angle_list : list of numpy.ndarray
   >     Must have a `__botBound` attribute accessible via `self.__botBound` and an `is_ccw()` method.
   > 
   > Returns
-  > -------
   > np.ndarray[Vector]
   >     An array of Vector objects representing the cross product of the orientation 
   >     factor (determined by clockwise or counter-clockwise polygon winding) and 
@@ -6464,7 +6439,14 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasEdge_method_area'></a>`area`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** float
+- **Returns:** the area of the 2D projection of the geometry.
+
+Parameters
+self : object
+    The geometry object on which the property is accessed. Must have `force_2d` method.
+
+Returns
+float
     The area of the geometry in 2D.
 - **Comments:**
   > Function:
@@ -6474,10 +6456,16 @@ angle_list : list of numpy.ndarray
   >     The geometry object on which the property is accessed. Must have `force_2d` method.
   > 
   > Returns
-  > -------
   > float
   >     The area of the geometry in 2D.
   > Returns:
+  > the area of the 2D projection of the geometry.
+  > 
+  > Parameters
+  > self : object
+  >     The geometry object on which the property is accessed. Must have `force_2d` method.
+  > 
+  > Returns
   > float
   >     The area of the geometry in 2D.
 
@@ -6498,7 +6486,6 @@ angle_list : list of numpy.ndarray
   >     of wall objects that have a `force_2d` method returning 2D coordinate data.
   > 
   > Returns
-  > -------
   > np.ndarray
   >     A 1D NumPy array containing the mean (center) coordinates along axis 0 
   >     of the 2D force coordinates extracted from all walls.
@@ -6524,7 +6511,6 @@ angle_list : list of numpy.ndarray
   >     the boundary geometry compatible with pygeos.
   > 
   > Returns
-  > -------
   > bool
   >     True if the polygon is oriented counter-clockwise, False otherwise.
   > Returns:
@@ -6546,7 +6532,6 @@ angle_list : list of numpy.ndarray
   >     The identifier or name of the target polygon to retrieve.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A PyGEOS geometry object representing the requested polygon.
   > Returns:
@@ -6558,7 +6543,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasEdge_method_force_2d'></a>`force_2d`
 - **Type:** Instance Method
 - **Parameters:** self: Any, top: Any
-- **Returns:** pygeos.Geometry
+- **Returns:** the top boundary; otherwise, returns the bottom boundary.
+
+Returns
+pygeos.Geometry
     The 2D geometry representing either the top or bottom boundary.
 - **Comments:**
   > Function:
@@ -6568,10 +6556,12 @@ angle_list : list of numpy.ndarray
   >     If True, returns the top boundary; otherwise, returns the bottom boundary.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The 2D geometry representing either the top or bottom boundary.
   > Returns:
+  > the top boundary; otherwise, returns the bottom boundary.
+  > 
+  > Returns
   > pygeos.Geometry
   >     The 2D geometry representing either the top or bottom boundary.
 
@@ -6592,7 +6582,6 @@ angle_list : list of numpy.ndarray
   >     and method `force_2d()`. The `force_2d()` method should return a geometry object compatible with pygeos.
   > 
   > Returns
-  > -------
   > bool
   >     True if the geometry meets minimum area and dimension requirements and has no self-intersections; 
   >     False otherwise.
@@ -6620,7 +6609,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes geometric data in the XML output (default is False).
   > 
   > Returns
-  > -------
   > xml.etree.ElementTree.Element
   >     An XML element representing the edge and its walls with associated properties.
   > Returns:
@@ -6652,7 +6640,6 @@ angle_list : list of numpy.ndarray
   >     A list of void spaces within the zone. Defaults to an empty list if None.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -6675,7 +6662,6 @@ angle_list : list of numpy.ndarray
   >     Model container providing context for constructing associated objects.
   > 
   > Returns
-  > -------
   > Space
   >     A new Space instance constructed from the provided dictionary and model.
   > Returns:
@@ -6697,7 +6683,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the neighbor property.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary representing the neighbors.
   > Returns:
@@ -6719,7 +6704,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the void property.
   > 
   > Returns
-  > -------
   > list[MoosasSpace]
   >     A list of MoosasSpace objects stored in the private __void attribute.
   > Returns:
@@ -6731,7 +6715,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_parent'></a>`parent`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** object
+- **Returns:** the parent node associated with the edge of this instance.
+
+Returns
+object
     The parent node of the edge.
 - **Comments:**
   > Function:
@@ -6739,6 +6726,9 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
+  > the parent node associated with the edge of this instance.
+  > 
+  > Returns
   > object
   >     The parent node of the edge.
 
@@ -6775,7 +6765,6 @@ angle_list : list of numpy.ndarray
   >     and a `void` attribute which is a collection of objects each having an `area` property.
   > 
   > Returns
-  > -------
   > float
   >     The effective area, calculated as the area of the edge minus the sum of the areas of all voids.
   > Returns:
@@ -6797,7 +6786,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `edge` attribute.
   > 
   > Returns
-  > -------
   > float
   >     The level value from the associated edge.
   > Returns:
@@ -6809,7 +6797,16 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_topLevel'></a>`topLevel`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** float
+- **Returns:** the top-level elevation based on the object's state: if the object is void,
+returns the toplevel from the edge; otherwise, returns the ceiling level.
+
+Parameters
+self : object
+    The instance of the class containing this property. Assumes the presence
+    of `is_void()`, `edge.toplevel`, and `ceiling.level` attributes/methods.
+
+Returns
+float
     The top-level elevation value, either from `edge.toplevel` (if void) or `ceiling.level`.
 - **Comments:**
   > Function:
@@ -6820,10 +6817,18 @@ angle_list : list of numpy.ndarray
   >     of `is_void()`, `edge.toplevel`, and `ceiling.level` attributes/methods.
   > 
   > Returns
-  > -------
   > float
   >     The top-level elevation value, either from `edge.toplevel` (if void) or `ceiling.level`.
   > Returns:
+  > the top-level elevation based on the object's state: if the object is void,
+  > returns the toplevel from the edge; otherwise, returns the ceiling level.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing this property. Assumes the presence
+  >     of `is_void()`, `edge.toplevel`, and `ceiling.level` attributes/methods.
+  > 
+  > Returns
   > float
   >     The top-level elevation value, either from `edge.toplevel` (if void) or `ceiling.level`.
 
@@ -6847,7 +6852,6 @@ angle_list : list of numpy.ndarray
   >     attributes should each have `level` and `offset` properties.
   > 
   > Returns
-  > -------
   > float
   >     The computed height. If the instance is void (determined by `is_void()`), returns
   >     the difference between `toplevel` and `level` of the edge. Otherwise, returns the
@@ -6863,7 +6867,11 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_spaceType'></a>`spaceType`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** str
+- **Returns:** a 2D geometric representation,
+    and that `pygeos` and `bBox` utilities are available for area and bounding box computations.
+
+Returns
+str
     The classified space type, one of 'Corridor', 'MainSpace', or 'privateSpace',
     based on area, aspect ratio, and dimensional thresholds of decomposed convex faces.
 - **Comments:**
@@ -6876,11 +6884,14 @@ angle_list : list of numpy.ndarray
   >     and that `pygeos` and `bBox` utilities are available for area and bounding box computations.
   > 
   > Returns
-  > -------
   > str
   >     The classified space type, one of 'Corridor', 'MainSpace', or 'privateSpace',
   >     based on area, aspect ratio, and dimensional thresholds of decomposed convex faces.
   > Returns:
+  > a 2D geometric representation,
+  >     and that `pygeos` and `bBox` utilities are available for area and bounding box computations.
+  > 
+  > Returns
   > str
   >     The classified space type, one of 'Corridor', 'MainSpace', or 'privateSpace',
   >     based on area, aspect ratio, and dimensional thresholds of decomposed convex faces.
@@ -6890,7 +6901,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_regenerateId'></a>`regenerateId`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** None
+- **Returns:** :
+    str: self.id
 - **Comments:**
   > Function:
   > calculate the id for the space
@@ -6900,7 +6912,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     str: self.id
 
 ---
 
@@ -6916,7 +6929,6 @@ angle_list : list of numpy.ndarray
   >     The void space object to be added to the internal void list.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -6938,7 +6950,6 @@ angle_list : list of numpy.ndarray
   >     Default is False.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A 2D polygon geometry. If the object has voids, a polygon with holes is constructed;
   >     otherwise, the 2D version of the edge is returned directly.
@@ -6967,7 +6978,6 @@ angle_list : list of numpy.ndarray
   >     is a predefined constant used for numerical precision tolerance.
   > 
   > Returns
-  > -------
   > bool
   >     True if the space is considered void (i.e., either floor or ceiling is missing, 
   >     or their area is less than the space's area within the given precision), 
@@ -6983,7 +6993,11 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_boundBox'></a>`boundBox`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** numpy.ndarray
+- **Returns:** a list of face objects.
+    Each face object must have a `face` attribute compatible with `pygeos.get_coordinates`.
+
+Returns
+numpy.ndarray
     A 2x3 array containing the minimum and maximum coordinates of the bounding box.
     The first row is the minimum (x, y, z) corner, and the second row is the maximum (x, y, z) corner.
 - **Comments:**
@@ -6995,11 +7009,14 @@ angle_list : list of numpy.ndarray
   >     Each face object must have a `face` attribute compatible with `pygeos.get_coordinates`.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     A 2x3 array containing the minimum and maximum coordinates of the bounding box.
   >     The first row is the minimum (x, y, z) corner, and the second row is the maximum (x, y, z) corner.
   > Returns:
+  > a list of face objects.
+  >     Each face object must have a `face` attribute compatible with `pygeos.get_coordinates`.
+  > 
+  > Returns
   > numpy.ndarray
   >     A 2x3 array containing the minimum and maximum coordinates of the bounding box.
   >     The first row is the minimum (x, y, z) corner, and the second row is the maximum (x, y, z) corner.
@@ -7023,7 +7040,6 @@ angle_list : list of numpy.ndarray
   >     the template itself, and the corresponding key is inferred.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It updates `self.settings` 
   >     with the zone template and other settings from the matched template.
@@ -7049,7 +7065,6 @@ angle_list : list of numpy.ndarray
   >     The element to be added to the neighbor list associated with neighbor_id.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -7071,7 +7086,6 @@ angle_list : list of numpy.ndarray
   >     The wall object representing internal mass to be added.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -7083,7 +7097,18 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasSpace_method_getAllFaces'></a>`getAllFaces`
 - **Type:** Instance Method
 - **Parameters:** self: Any, to_dict: Any
-- **Returns:** None
+- **Returns:** :
+    list[MoosasElement]: all faces in the space.
+    dict:
+    {
+        MoosasFloor: list[MoosasFloor],
+        MoosasCeiling:list[MoosasCeiling],
+        MoosasWall:list[MoosasWall],
+        MoosasSkylight:list[MoosasSkylight],
+        MoosasGlazing:list[MoosasGlazing],
+        Shading:list[MoosasElement],
+        InternalMass:list[MoosasElement],
+    }
 - **Comments:**
   > Function:
   > get all faces in the space.
@@ -7093,7 +7118,18 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     list[MoosasElement]: all faces in the space.
+  >     dict:
+  >     {
+  >         MoosasFloor: list[MoosasFloor],
+  >         MoosasCeiling:list[MoosasCeiling],
+  >         MoosasWall:list[MoosasWall],
+  >         MoosasSkylight:list[MoosasSkylight],
+  >         MoosasGlazing:list[MoosasGlazing],
+  >         Shading:list[MoosasElement],
+  >         InternalMass:list[MoosasElement],
+  >     }
 
 ---
 
@@ -7112,7 +7148,6 @@ angle_list : list of numpy.ndarray
   >     methods `getAllFaces` and access to face geometry objects with `getEdgeStr`.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary where keys are edge strings and values are the corresponding
   >     geometry objects (`moGeometry`) that are not shared (i.e., open edges).
@@ -7150,7 +7185,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the 'id' attribute.
   > 
   > Returns
-  > -------
   > str
   >     The string value of the instance's 'id' attribute.
   > Returns:
@@ -7177,7 +7211,6 @@ angle_list : list of numpy.ndarray
   >     If True, includes geometric data in the XML output.
   > 
   > Returns
-  > -------
   > xml.etree.ElementTree.Element
   >     The XML element representing the object, containing attributes such as id, area, height, boundary coordinates,
   >     settings, topology (floor, ceiling, edge), neighbors, and internal mass elements.
@@ -7207,7 +7240,6 @@ angle_list : list of numpy.ndarray
   >     internal list attributes used to store geometric and structural components of the model.
   > 
   > Returns
-  > -------
   > None
   >     This method does not return any value.
   > Returns:
@@ -7219,21 +7251,24 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasContainer_method_spaceIdDict'></a>`spaceIdDict`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** None
+- **Returns:** :
+    dict: {spaceId:MoosasSpace}
 - **Comments:**
   > Function:
   > space id dictionary for all spaces in self.spaceList
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     dict: {spaceId:MoosasSpace}
 
 ---
 
 ###### <a id='geometry_element_py_class_MoosasContainer_method_fromDict'></a>`fromDict`
 - **Type:** Instance Method
 - **Parameters:** self: Any, spaceDict: dict
-- **Returns:** None
+- **Returns:** :
+    MoosasSpace: created MoosasSpace object.
 - **Comments:**
   > Function:
   > construct a space from a dictionary
@@ -7246,7 +7281,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     MoosasSpace: created MoosasSpace object.
 
 ---
 
@@ -7271,7 +7307,6 @@ angle_list : list of numpy.ndarray
   >     - mixItemListToList: a function used to convert faceId items into a flat list.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -7281,7 +7316,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasContainer_method_getAllFaces'></a>`getAllFaces`
 - **Type:** Instance Method
 - **Parameters:** self: Any, dumpUseless: Any
-- **Returns:** None
+- **Returns:** :
+    list[MoosasElement]: all MoosasElement in the model
 - **Comments:**
   > Function:
   > get all MoosasElement in the model as a list
@@ -7289,14 +7325,16 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     list[MoosasElement]: all MoosasElement in the model
 
 ---
 
 ###### <a id='geometry_element_py_class_MoosasContainer_method_includeGeo'></a>`includeGeo`
 - **Type:** Instance Method
 - **Parameters:** self: Any, geo: pygeos.Geometry, normal: pygeos.Geometry | Vector | np.ndarray, cat: int, holes: Any
-- **Returns:** None
+- **Returns:** :
+    str: GeoId of the geometry, can be used to construct faces.
 - **Comments:**
   > Function:
   > Include a geometry into the geometry library.
@@ -7309,7 +7347,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     str: GeoId of the geometry, can be used to construct faces.
 
 ---
 
@@ -7326,7 +7365,6 @@ angle_list : list of numpy.ndarray
   >     or a string representing the face ID of the geometry.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -7336,7 +7374,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_class_MoosasContainer_method_findFace'></a>`findFace`
 - **Type:** Instance Method
 - **Parameters:** self: Any, faceId: str | list[str]
-- **Returns:** None
+- **Returns:** :
+    list[MoosasGeometry]: a list of MoosasGeometry object of the face
 - **Comments:**
   > Function:
   > find a geometry in the library
@@ -7347,7 +7386,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     list[MoosasGeometry]: a list of MoosasGeometry object of the face
 
 ---
 
@@ -7355,7 +7395,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_element_py_func__getElement'></a>`_getElement`
 - **Type:** Function
 - **Parameters:** *key: str
-- **Returns:** np.ndarray
+- **Returns:** an array with None if any key is missing. Default is True.
+
+Returns
+np.ndarray
     A numpy array containing the values from the dictionary corresponding to the input keys. If `strict` is False and a key is missing, returns an array with a single None value.
 - **Comments:**
   > Function:
@@ -7369,10 +7412,12 @@ angle_list : list of numpy.ndarray
   >     If True, raises an error when a key is not found. If False, returns an array with None if any key is missing. Default is True.
   > 
   > Returns
-  > -------
   > np.ndarray
   >     A numpy array containing the values from the dictionary corresponding to the input keys. If `strict` is False and a key is missing, returns an array with a single None value.
   > Returns:
+  > an array with None if any key is missing. Default is True.
+  > 
+  > Returns
   > np.ndarray
   >     A numpy array containing the values from the dictionary corresponding to the input keys. If `strict` is False and a key is missing, returns an array with a single None value.
 
@@ -7391,7 +7436,6 @@ angle_list : list of numpy.ndarray
   >     A list with exactly two elements that will be swapped in place.
   > 
   > Returns
-  > -------
   > list
   >     The same list with its two elements swapped.
   > Returns:
@@ -7456,7 +7500,6 @@ angle_list : list of numpy.ndarray
   >     - Individual float or int values (as variable arguments)
   > 
   > Returns
-  > -------
   > None
   >     This constructor initializes the instance attributes x, y, z, and style.
   > Returns:
@@ -7478,7 +7521,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `dump` property, with attributes `style`, `geometry`, and `array`.
   > 
   > Returns
-  > -------
   > numpy.ndarray or pygeos.Geometry
   >     If `self.style` is `pygeos.Geometry`, returns `self.geometry`; otherwise, returns `self.array`.
   > Returns:
@@ -7532,7 +7574,6 @@ angle_list : list of numpy.ndarray
   >     to allow comparison of direction, treating opposite vectors as equivalent in certain contexts.
   > 
   > Returns
-  > -------
   > str
   >     A string representation of the vector with components separated by underscores. Components smaller than 
   >     `geom.POINT_PRECISION` are replaced with '0.00', others are rounded to 2 decimal places. This format allows 
@@ -7550,7 +7591,17 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_class_Vector_method_uniform'></a>`uniform`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** Vector
+- **Returns:** a unit vector in a consistent direction based on the
+lexicographic sign convention, ensuring that antipodal vectors (like `vec` and `-vec`)
+map to the same uniform vector. Specifically, the signs are flipped if the first
+non-zero component is negative.
+
+Parameters
+self : Vector
+    The vector instance for which the uniform representation is computed.
+
+Returns
+Vector
     A new Vector instance representing the uniform unit vector. The direction
     is adjusted so that the first non-zero component is non-negative, ensuring
     consistency across opposite vectors.
@@ -7564,12 +7615,21 @@ angle_list : list of numpy.ndarray
   >     The vector instance for which the uniform representation is computed.
   > 
   > Returns
-  > -------
   > Vector
   >     A new Vector instance representing the uniform unit vector. The direction
   >     is adjusted so that the first non-zero component is non-negative, ensuring
   >     consistency across opposite vectors.
   > Returns:
+  > a unit vector in a consistent direction based on the
+  > lexicographic sign convention, ensuring that antipodal vectors (like `vec` and `-vec`)
+  > map to the same uniform vector. Specifically, the signs are flipped if the first
+  > non-zero component is negative.
+  > 
+  > Parameters
+  > self : Vector
+  >     The vector instance for which the uniform representation is computed.
+  > 
+  > Returns
   > Vector
   >     A new Vector instance representing the uniform unit vector. The direction
   >     is adjusted so that the first non-zero component is non-negative, ensuring
@@ -7591,7 +7651,6 @@ angle_list : list of numpy.ndarray
   >     Negative angles are normalized to the range [0, 360).
   > 
   > Returns
-  > -------
   > Vector
   >     A unit vector in the xy-plane corresponding to the given azimuth, with z-component zero.
   > Returns:
@@ -7643,7 +7702,6 @@ angle_list : list of numpy.ndarray
   >     which can accelerate the calculation. Default is False.
   > 
   > Returns
-  > -------
   > float
   >     The length of the vector. If `power` is True, returns the squared length;
   >     otherwise, returns the Euclidean norm.
@@ -7657,14 +7715,18 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_class_Vector_method_unit'></a>`unit`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** None
+- **Returns:** a normalized vector. The original vector will be modified and returned to itself
+If you don't want to change the vector, you can do like this:
+unitVec = Vector(vec).unit()
 - **Comments:**
   > Function:
   > No function description.
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > a normalized vector. The original vector will be modified and returned to itself
+  > If you don't want to change the vector, you can do like this:
+  > unitVec = Vector(vec).unit()
 
 ---
 
@@ -7679,8 +7741,8 @@ angle_list : list of numpy.ndarray
   > if the self.y<0: get -vector.dot([1,0],vec)-2 in [-3,-1]
   > the return result is in [-3,1] and is positive correlation to the angle.
   > for example:
-  > [1,0]==1,[0,1]==0,[-1,0]==-1
-  > [.99,-.01]==-3,[0,-1]==-2,[-.99,-.01]==-1
+  > [1,0]==1,[0,1]==0,[-1,0]1
+  > [.99,-.01]3,[0,-1]2,[-.99,-.01]1
   > Parameters:
   > No parameter descriptions.
   > Returns:
@@ -7745,7 +7807,6 @@ angle_list : list of numpy.ndarray
   >     Second vector to compare. Can be a list, tuple, or array.
   > 
   > Returns
-  > -------
   > bool
   >     True if the vectors are approximately equal within POINT_PRECISION, False otherwise.
   > Returns:
@@ -7767,7 +7828,6 @@ angle_list : list of numpy.ndarray
   >     Another Vector object whose array elements will be added to this vector's array.
   > 
   > Returns
-  > -------
   > Vector
   >     A new Vector object containing the element-wise sum of the two vectors.
   > Returns:
@@ -7791,7 +7851,6 @@ angle_list : list of numpy.ndarray
   >     compatible with numpy-style subtraction.
   > 
   > Returns
-  > -------
   > Vector
   >     A new Vector instance containing the result of element-wise subtraction 
   >     of `other.array` from `self.array`.
@@ -7847,7 +7906,6 @@ angle_list : list of numpy.ndarray
   >     Index or slice object specifying the position(s) to retrieve from the array.
   > 
   > Returns
-  > -------
   > Any
   >     The element or subarray at the specified index or slice.
   > Returns:
@@ -7859,7 +7917,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_class_Vector_method___mul__'></a>`__mul__`
 - **Type:** Instance Method
 - **Parameters:** self: Any, other: Any
-- **Returns:** float or Vector
+- **Returns:** a new Vector.
+
+Returns
+float or Vector
     If `other` is a Vector, returns the dot product as a float. 
     If `other` is a scalar, returns a new Vector with components scaled by the scalar.
 - **Comments:**
@@ -7872,11 +7933,13 @@ angle_list : list of numpy.ndarray
   >     performs scalar multiplication and returns a new Vector.
   > 
   > Returns
-  > -------
   > float or Vector
   >     If `other` is a Vector, returns the dot product as a float. 
   >     If `other` is a scalar, returns a new Vector with components scaled by the scalar.
   > Returns:
+  > a new Vector.
+  > 
+  > Returns
   > float or Vector
   >     If `other` is a Vector, returns the dot product as a float. 
   >     If `other` is a scalar, returns a new Vector with components scaled by the scalar.
@@ -7886,7 +7949,15 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_class_Vector_method___truediv__'></a>`__truediv__`
 - **Type:** Instance Method
 - **Parameters:** self: Any, other: Any
-- **Returns:** Vector
+- **Returns:** a new Vector instance.
+
+Parameters
+other : scalar or array-like
+    The value(s) to divide the vector's components by. Can be a scalar or an array-like 
+    object compatible with numpy broadcasting rules.
+
+Returns
+Vector
     A new Vector instance containing the result of element-wise division.
 - **Comments:**
   > Function:
@@ -7897,10 +7968,17 @@ angle_list : list of numpy.ndarray
   >     object compatible with numpy broadcasting rules.
   > 
   > Returns
-  > -------
   > Vector
   >     A new Vector instance containing the result of element-wise division.
   > Returns:
+  > a new Vector instance.
+  > 
+  > Parameters
+  > other : scalar or array-like
+  >     The value(s) to divide the vector's components by. Can be a scalar or an array-like 
+  >     object compatible with numpy broadcasting rules.
+  > 
+  > Returns
   > Vector
   >     A new Vector instance containing the result of element-wise division.
 
@@ -7922,7 +8000,6 @@ angle_list : list of numpy.ndarray
   >     or array_like, performs element-wise power (np.pow) of the vector's array with `other`.
   > 
   > Returns
-  > -------
   > Vector
   >     A new Vector instance containing the result of the cross product (if `other` is a Vector) 
   >     or element-wise power operation (if `other` is a scalar or array_like).
@@ -7978,7 +8055,6 @@ angle_list : list of numpy.ndarray
   >     The second operand to compare against, typically a Vector or compatible object.
   > 
   > Returns
-  > -------
   > bool
   >     True if the two vectors are equal, False otherwise.
   > Returns:
@@ -8000,7 +8076,6 @@ angle_list : list of numpy.ndarray
   >     The object to compare with this instance.
   > 
   > Returns
-  > -------
   > bool
   >     True if the objects are not equal, False otherwise.
   > Returns:
@@ -8047,7 +8122,6 @@ angle_list : list of numpy.ndarray
   >     An associated scalar value with the ray (default is 0).
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -8067,7 +8141,6 @@ angle_list : list of numpy.ndarray
   >     The Ray instance whose direction is to be reversed.
   > 
   > Returns
-  > -------
   > Ray
   >     A new Ray instance with the same origin and value, but with the direction reversed.
   > Returns:
@@ -8091,7 +8164,6 @@ angle_list : list of numpy.ndarray
   >     is used to compute the reflection; its head and tail positions are ignored.
   > 
   > Returns
-  > -------
   > Ray
   >     A new Ray instance representing the mirrored (reflected) ray. The returned ray
   >     is reversed such that it represents the correct propagation direction after reflection.
@@ -8116,7 +8188,6 @@ angle_list : list of numpy.ndarray
   >     each having an `array` property with numeric values.
   > 
   > Returns
-  > -------
   > str
   >     A comma-separated string representation of the ray's origin and direction coordinates.
   > Returns:
@@ -8138,7 +8209,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the Ray object to represent as a string.
   > 
   > Returns
-  > -------
   > str
   >     A formatted string showing the origin and direction of the Ray.
   > Returns:
@@ -8170,7 +8240,6 @@ angle_list : list of numpy.ndarray
   >     computed automatically based on the Z-axis and a default reference direction.
   > 
   > Returns
-  > -------
   > None
   >     This method initializes the object and does not return a value.
   > Returns:
@@ -8192,7 +8261,6 @@ angle_list : list of numpy.ndarray
   >     The Ray object containing origin and direction used to create the new instance.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with the origin and direction from the Ray.
   > Returns:
@@ -8215,7 +8283,6 @@ angle_list : list of numpy.ndarray
   >     A polygon geometry used to define the coordinate system. Must be a valid 3D polygon.
   > 
   > Returns
-  > -------
   > cls
   >     An instance of the class representing the coordinate system defined by the polygon's 
   >     normal vector, center point, and an orthogonal basis vector derived from a cross-section.
@@ -8243,7 +8310,6 @@ angle_list : list of numpy.ndarray
   >     to determine the dominant orthogonal axes.
   > 
   > Returns
-  > -------
   > proj : object
   >     An instance of the class (likely a coordinate system or projection object) 
   >     representing the orthogonal basis, with `unitX` aligned to the most frequent 
@@ -8305,7 +8371,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing axisX and axisZ attributes, which are 3D vectors.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     A 3D vector representing the Y-axis, computed as the cross product of axisX and axisZ.
   > Returns:
@@ -8330,7 +8395,6 @@ angle_list : list of numpy.ndarray
   >     line, or polygon. Must be a valid 2D or 3D geometry.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The geometry transformed into UV coordinates on the specified plane. The 
   >     output retains the type (point, linestring, polygon, etc.) of the input 
@@ -8357,7 +8421,6 @@ angle_list : list of numpy.ndarray
   >     The input geometry in UV coordinates to be transformed. Must be a valid 2D or 3D geometry.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The transformed geometry in the world coordinate system. The type of geometry (point, linestring, polygon) 
   >     is preserved after transformation.
@@ -8381,6 +8444,9 @@ angle_list : list of numpy.ndarray
   > Function:
   > Initialize transformation
   > Parameters:
+  > for movement and rotation.
+  > 
+  > Parameters
   > moveVec : array-like or pygeos.Geometry, optional
   >     Vector representing the translation to apply. If a pygeos Geometry is provided,
   >     its coordinates are extracted. Default is numpy array [0, 0].
@@ -8391,7 +8457,6 @@ angle_list : list of numpy.ndarray
   >     its coordinates are extracted. If None, no rotation origin is set. Default is None.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -8401,7 +8466,17 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_class_Transformation2d_method_rotateMatrix'></a>`rotateMatrix`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** numpy.matrix
+- **Returns:** the inverse of the 2D rotation matrix corresponding to the `rotateRadius` attribute,
+where the rotation angle is given in radians. The returned matrix can be used to reverse
+the rotation transformation.
+
+Parameters
+self : object
+    The instance having the `rotateRadius` attribute, which specifies the rotation
+    angle in radians.
+
+Returns
+numpy.matrix
     A 2x2 inverse rotation matrix represented as a NumPy matrix object.
 - **Comments:**
   > Function:
@@ -8412,10 +8487,19 @@ angle_list : list of numpy.ndarray
   >     angle in radians.
   > 
   > Returns
-  > -------
   > numpy.matrix
   >     A 2x2 inverse rotation matrix represented as a NumPy matrix object.
   > Returns:
+  > the inverse of the 2D rotation matrix corresponding to the `rotateRadius` attribute,
+  > where the rotation angle is given in radians. The returned matrix can be used to reverse
+  > the rotation transformation.
+  > 
+  > Parameters
+  > self : object
+  >     The instance having the `rotateRadius` attribute, which specifies the rotation
+  >     angle in radians.
+  > 
+  > Returns
   > numpy.matrix
   >     A 2x2 inverse rotation matrix represented as a NumPy matrix object.
 
@@ -8437,7 +8521,6 @@ angle_list : list of numpy.ndarray
   >     vector, `rotateAngle` the rotation angle in radians, and `rotateOrigin` the origin point for rotation, if any.
   > 
   > Returns
-  > -------
   > object
   >     A new instance of the class (same type as `cls`) representing the opposite transformation, with reversed 
   >     translation (`-moveVec`), reversed rotation angle (`-rotateAngle`), and adjusted rotation origin if applicable.
@@ -8462,7 +8545,6 @@ angle_list : list of numpy.ndarray
   >     The input geometry to be transformed. Can be a point, linestring, or polygon.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     The transformed geometry after applying translation and optional rotation.
   >     The output type matches the input geometry type (point, linestring, or polygon).
@@ -8477,7 +8559,7 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_geos_py_func_bBox'></a>`bBox`
 - **Type:** Function
 - **Parameters:** geo: pygeos.Geometry
-- **Returns:** None
+- **Returns:** : dict() include:
 - **Comments:**
   > Function:
   > calculate the bounding box of the geometry with direction(calculating by OrthogonalBasis):
@@ -8487,12 +8569,11 @@ angle_list : list of numpy.ndarray
   > 2.2 reversed project.axisX the projection 2 to the world
   > 3. construct bBoxProjection using the projection2World.axisX and projection1.axisZ
   > 
-  > ----------------------------------------
   > geo (pygeos.Geometry) : input 3d geometry
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > : dict() include:
 
 ---
 
@@ -8509,7 +8590,6 @@ angle_list : list of numpy.ndarray
   >     A geometry object representing a polygon or line string. Must have at least 3 points to form a ring.
   > 
   > Returns
-  > -------
   > bool
   >     True if the ring is oriented counter-clockwise, False otherwise.
   > Returns:
@@ -8531,7 +8611,6 @@ angle_list : list of numpy.ndarray
   >     A PyGEOS geometry object to be tested for self-intersection.
   > 
   > Returns
-  > -------
   > bool
   >     True if the geometry is self-intersecting, False otherwise.
   > Returns:
@@ -8555,7 +8634,6 @@ angle_list : list of numpy.ndarray
   >     Second geometry object to compare.
   > 
   > Returns
-  > -------
   > bool
   >     True if the two geometries share at least two endpoints (i.e., overlap on an edge), False otherwise.
   > Returns:
@@ -8580,7 +8658,6 @@ angle_list : list of numpy.ndarray
   >     The second input geometry.
   > 
   > Returns
-  > -------
   > float
   >     The area of the intersection between geo1 and geo2. Returns 0.0 if there is no overlap, 
   >     if either geometry is empty, or if an error occurs during computation.
@@ -8621,7 +8698,6 @@ angle_list : list of numpy.ndarray
   >     The geometry used as reference for proximity checking.
   > 
   > Returns
-  > -------
   > bool
   >     True if all points of the child geometry are within twice the POINT_PRECISION distance 
   >     from the parent geometry, False otherwise. Returns False if an error occurs during processing.
@@ -8648,7 +8724,6 @@ angle_list : list of numpy.ndarray
   >     Second geometry to compare.
   > 
   > Returns
-  > -------
   > bool
   >     True if the geometries have the same number of points and all corresponding points 
   >     (in forward or reverse order) are within 1.2 * geom.POINT_PRECISION distance; otherwise False.
@@ -8673,7 +8748,6 @@ angle_list : list of numpy.ndarray
   >     A geometry object representing a face or linestring. Coordinates are extracted to compute edge vectors.
   > 
   > Returns
-  > -------
   > Vector
   >     A unit vector representing the normal to the face, computed via the cross product of two non-parallel edges.
   >     If no such pair is found, returns a Vector constructed directly from the face.
@@ -8702,7 +8776,6 @@ angle_list : list of numpy.ndarray
   >     The geometry to subtract from the base. Must be a valid polygon.
   > 
   > Returns
-  > -------
   > list of pygeos.Geometry
   >     A list of geometries representing the result of the 3D difference operation.
   > Returns:
@@ -8726,7 +8799,6 @@ angle_list : list of numpy.ndarray
   >     The geometry to intersect with the base geometry.
   > 
   > Returns
-  > -------
   > list of pygeos.Geometry
   >     A list containing the resulting geometry or geometries from the intersection operation in 3D space.
   > Returns:
@@ -8751,8 +8823,7 @@ angle_list : list of numpy.ndarray
   > 
   > return: point as pygeos.points, None if no intersection
   > 
-  > --------------------------------------
-  >     plan expression: (P - p0).n = 0
+  > plan expression: (P - p0).n = 0
   >     ray expression: P(t) = p1 + tu
   >     cross them: (P(t) - p0).n = (p1 + tu - p0).n = 0
   >     as result: P(t) = p1 + t*u = p1 + ((p0 - p1).n/u.n) * u
@@ -8799,7 +8870,6 @@ angle_list : list of numpy.ndarray
   >     the face normal of the geometry.
   > 
   > Returns
-  > -------
   > list[list[pygeos.Geometry]]
   >     A list containing one or more lists of geometric components resulting from the split.
   >     Each inner list represents a connected part of the split result, composed of pygeos.Geometry objects.
@@ -8849,7 +8919,6 @@ angle_list : list of numpy.ndarray
   >     converted to a Vector and normalized.
   > 
   > Returns
-  > -------
   > float
   >     The absolute distance from the point to the polygon or plane, computed
   >     as the absolute dot product between the vector from a point on the polygon
@@ -8881,7 +8950,6 @@ angle_list : list of numpy.ndarray
   >     The curve geometry used as the splitting divider; intersections with `geoBase` determine split locations.
   > 
   > Returns
-  > -------
   > list[list[pygeos.Geometry]]
   >     A list containing two lists of geometries: the first sublist represents geometries on one side of the split curve,
   >     and the second sublist represents geometries on the other side. Each sublist contains reconstructed curve segments
@@ -8914,7 +8982,6 @@ angle_list : list of numpy.ndarray
   >     plane as geoBase for intersection calculations.
   > 
   > Returns
-  > -------
   > list of list of pygeos.Geometry
   >     A list containing two groups of geometries resulting from the split operation.
   >     Each group is a list of pygeos.Geometry objects representing polygons.
@@ -8945,7 +9012,6 @@ angle_list : list of numpy.ndarray
   >     A LineString geometry representing the second line segment.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A Point geometry representing the intersection point of the two lines,
   >     or None if the lines are parallel or nearly collinear.
@@ -8971,7 +9037,6 @@ angle_list : list of numpy.ndarray
   >     it is returned as-is.
   > 
   > Returns
-  > -------
   > pygeos.Geometry
   >     A new geometry where the input curve is closed by connecting the last point to the first.
   >     If the input was already closed, the original geometry is returned.
@@ -9014,7 +9079,6 @@ angle_list : list of numpy.ndarray
   >     Offset value for grid positioning. Default is 0.78.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -9040,7 +9104,6 @@ angle_list : list of numpy.ndarray
   >     to position the grid in 3D space. Default is 0.78.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the instance attributes:
   >     `proj`, `UVFace`, `gridSize`, `gridOffset`, and `gridCell`, where `gridCell` 
@@ -9070,7 +9133,6 @@ angle_list : list of numpy.ndarray
   >     with a `toWorld` method to transform coordinates.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     An array of valid grid points transformed to world coordinates,
   >     filtered by the `valid` mask.
@@ -9097,7 +9159,6 @@ angle_list : list of numpy.ndarray
   >     where each cell has a `valid` attribute.
   > 
   > Returns
-  > -------
   > list of list of bool
   >     A 2D list with the same dimensions as `self.gridCell`, where each element is a boolean 
   >     indicating whether the corresponding cell is valid (`True`) or not (`False`).
@@ -9125,7 +9186,6 @@ angle_list : list of numpy.ndarray
   >     of `MoosasGridCell` objects, each having `valid`, `origin`, and `polygon` attributes.
   > 
   > Returns
-  > -------
   > gridCell : numpy.ndarray
   >     A 2D array of `MoosasGridCell` objects with updated `polygon` attributes, where each 
   >     valid cell contains a 3D polygon (shapely geometry) in world coordinates, generated 
@@ -9164,7 +9224,6 @@ angle_list : list of numpy.ndarray
   >     Geometric polygon representing the grid cell's shape. Default is None.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -9192,7 +9251,6 @@ angle_list : list of numpy.ndarray
   >         Tolerance value for angle comparison, typically defined in Vector class.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value; it modifies the polygon in place.
   > Returns:
@@ -9227,7 +9285,6 @@ angle_list : list of numpy.ndarray
   >     The container object holding building levels, faces, walls, and to which generated boundaries will be assigned.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The input model with updated boundaryList containing walls identified as valid boundaries for each level.
   > Returns:
@@ -9250,7 +9307,6 @@ angle_list : list of numpy.ndarray
   >     This object is updated in place with closed contour calculations.
   > 
   > Returns
-  > -------
   > MoosasContainer
   >     The updated model container after applying closed contour calculations for each level.
   > Returns:
@@ -9307,7 +9363,6 @@ angle_list : list of numpy.ndarray
   >     The edge object representing a wall, used to extract 2D geometry and UID.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -9330,7 +9385,6 @@ angle_list : list of numpy.ndarray
   >     and access to `pygeos` and `geom.POINT_PRECISION` for distance evaluation.
   > 
   > Returns
-  > -------
   > bool
   >     True if both locations are not None and are separated by more than
   >     POINT_PRECISION; False otherwise.
@@ -9356,7 +9410,6 @@ angle_list : list of numpy.ndarray
   >     property accessible, which can be processed by `pygeos.get_coordinates`.
   > 
   > Returns
-  > -------
   > str
   >     A string formed by joining the coordinates of `fromLocation` with underscores, where each coordinate value 
   >     is converted to its string representation.
@@ -9370,7 +9423,10 @@ angle_list : list of numpy.ndarray
 ###### <a id='geometry_topology_py_class_TopoEdge_method_toPStr'></a>`toPStr`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** str
+- **Returns:** a geometry object compatible with `pygeos.get_coordinates`.
+
+Returns
+str
     A string formed by converting the first coordinate point (x, y) to strings and joining them with an underscore.
 - **Comments:**
   > Function:
@@ -9381,10 +9437,12 @@ angle_list : list of numpy.ndarray
   >     property or attribute that returns a geometry object compatible with `pygeos.get_coordinates`.
   > 
   > Returns
-  > -------
   > str
   >     A string formed by converting the first coordinate point (x, y) to strings and joining them with an underscore.
   > Returns:
+  > a geometry object compatible with `pygeos.get_coordinates`.
+  > 
+  > Returns
   > str
   >     A string formed by converting the first coordinate point (x, y) to strings and joining them with an underscore.
 
@@ -9406,7 +9464,6 @@ angle_list : list of numpy.ndarray
   >     The second edge to compare.
   > 
   > Returns
-  > -------
   > bool
   >     True if the endpoints of the two edges are within POINT_PRECISION distance 
   >     of each other, indicating overlap; False otherwise.
@@ -9432,7 +9489,6 @@ angle_list : list of numpy.ndarray
   >     attributes indicating the start and end node strings.
   > 
   > Returns
-  > -------
   > list of int
   >     A list of indices corresponding to edges in edge_list that are isolated, meaning at least 
   >     one of their connecting nodes has a degree less than 2.
@@ -9478,7 +9534,6 @@ angle_list : list of numpy.ndarray
   >     Geometric representation of the node's location.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -9505,7 +9560,6 @@ angle_list : list of numpy.ndarray
   >         List of edge connections associated with each neighbor, sorted to match the new order.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the object's attributes in place and does not return any value.
   > Returns:
@@ -9527,7 +9581,6 @@ angle_list : list of numpy.ndarray
   >     The instance of TopoNetwork to represent as a string.
   > 
   > Returns
-  > -------
   > str
   >     A string representation of the TopoNetwork in the format "N" followed by the string representation of its `idd` attribute.
   > Returns:
@@ -9561,7 +9614,6 @@ angle_list : list of numpy.ndarray
   >     If provided and edges are not, the edges will be derived using `_edgeFromNode`.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -9589,7 +9641,6 @@ angle_list : list of numpy.ndarray
   >     `self.edges` and `self.nodes` in place.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the object's state by updating
   >     the `edges` and `nodes` attributes to reflect the cleaned edge list and constructed
@@ -9618,7 +9669,6 @@ angle_list : list of numpy.ndarray
   >     each having a `connectedEdges` attribute that yields TopoEdge instances.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the instance by setting
   >     the `edges` attribute to a list of unique TopoEdge objects.
@@ -9639,7 +9689,6 @@ angle_list : list of numpy.ndarray
   > then build a list[TopoEdge] to record these edge for next step.
   > This list will construct a TopoNetwork.
   > 
-  > ---------------------------------
   > bld_level: building level to retrieve in float
   > model: get topoEdge from this model
   > 
@@ -9664,7 +9713,6 @@ angle_list : list of numpy.ndarray
   >     The original network to be split into isolated parts.
   > 
   > Returns
-  > -------
   > list of TopoNetwork
   >     A list of isolated subnetworks derived from the original network.
   > Returns:
@@ -9693,7 +9741,6 @@ angle_list : list of numpy.ndarray
   >     - Other attributes used during traversal (e.g., neighbor relationships, angles).
   > 
   > Returns
-  > -------
   > list[TopoBound]
   >     A list of TopoBound objects representing the outer boundary or boundaries of the network.
   >     Returns an empty list if there are fewer than 3 nodes.
@@ -9723,7 +9770,6 @@ angle_list : list of numpy.ndarray
   >     List of TopoEdge objects to initialize the edge loop. If not provided, edgeLoop is set to None.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -9747,7 +9793,6 @@ angle_list : list of numpy.ndarray
   >     each having `neighbor` and `connectedEdges` properties.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the `edgeLoop` attribute
   >     of the instance in place, populating it with TopoEdge objects extracted
@@ -9781,7 +9826,6 @@ angle_list : list of numpy.ndarray
   >     - nodeLoop : list, will be initialized as an empty list and populated with node points.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the `nodeLoop` attribute of the instance in place.
   > Returns:
@@ -9804,7 +9848,6 @@ angle_list : list of numpy.ndarray
   >     It is expected to have `nodeLoop` and `edgeLoop` as list-like attributes that support reverse().
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the object in place and does not return a value.
   > Returns:
@@ -9826,7 +9869,6 @@ angle_list : list of numpy.ndarray
   >     The TopoEdge object to create the instance from. Contains fromP and toP node attributes.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with nodes [edge.fromP, edge.toP] and edges [edge].
   > Returns:
@@ -9904,7 +9946,6 @@ angle_list : list of numpy.ndarray
   >     The instance of the class containing the `nodeLoop` attribute, which is an iterable of nodes.
   > 
   > Returns
-  > -------
   > str
   >     A string formed by joining the string representations of each node in `nodeLoop` with spaces.
   > Returns:
@@ -9943,7 +9984,6 @@ angle_list : list of numpy.ndarray
   >     An object with a `nodeLoop` attribute containing a sequence of `TopoNode` objects representing the boundary.
   > 
   > Returns
-  > -------
   > list of TopoBound
   >     A list of `TopoBound` instances created from the split segments of the original boundary. 
   >     The main segment starting with `oriBoundary.nodeLoop[0]` is located at `validBound[-1]`.
@@ -9963,7 +10003,6 @@ angle_list : list of numpy.ndarray
   > Function:
   > Recursive Breadth-first search method to find all connected node to the target node
   > 
-  > ---------------------------------------------
   > node: target node
   > avoidPoint: optional nodes that don't want to add in the group
   > nodeInGroup: please leave blank for this argument
@@ -10011,7 +10050,6 @@ angle_list : list of numpy.ndarray
   >     An optional scalar value associated with the face, passed to the parent class.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -10033,7 +10071,6 @@ angle_list : list of numpy.ndarray
   >     The element used to create the instances, providing normal vector and Uid.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing two instances of the class initialized with opposite normal vectors and modified Uids.
   > Returns:
@@ -10057,7 +10094,6 @@ angle_list : list of numpy.ndarray
   >     Number of azimuthal rays to cast per elevation band. Default is 100.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It updates the `objects` attribute of the instance by adding the closest visible faces based on ray intersection tests.
   > Returns:
@@ -10084,7 +10120,6 @@ angle_list : list of numpy.ndarray
   >     Number of view factors to compute during branch testing. Default is 64.
   > 
   > Returns
-  > -------
   > list
   >     A list of boundary objects (e.g., TopoNetwork boundaries) representing outer boundaries after shading analysis and topological grouping.
   > Returns:
@@ -10128,7 +10163,6 @@ angle_list : list of numpy.ndarray
   >     If True, displays the plot. Default is True.
   > 
   > Returns
-  > -------
   > myfig : matplotlib.figure.Figure
   >     The current figure object containing the plot.
   > Returns:
@@ -10159,7 +10193,6 @@ angle_list : list of numpy.ndarray
   >     If True, fill the interior of the plotted shapes. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It renders a plot using matplotlib.
   > Returns:
@@ -10185,7 +10218,6 @@ angle_list : list of numpy.ndarray
   >     Color of the line to be plotted. Default is 'black'.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the current matplotlib plot.
   > Returns:
@@ -10210,7 +10242,6 @@ angle_list : list of numpy.ndarray
   >     the patch with the rounded red channel value at the centroid. Default is None, resulting in a fill without a specified color.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the current matplotlib plot by adding a filled polygon and optionally a text annotation.
   > Returns:
@@ -10236,7 +10267,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='IO_transIO_py_func_modelFromFile'></a>`modelFromFile`
 - **Type:** Function
 - **Parameters:** inputPath: str, inputType: Any
-- **Returns:** None
+- **Returns:** :
+    model(MoosasModel): the MoosasModel contain the geometry data.
 - **Comments:**
   > Function:
   > Get a MoosasModel from geometry file *.geo,*.xml,*.obj,*.json(geoJson)
@@ -10251,7 +10283,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     model(MoosasModel): the MoosasModel contain the geometry data.
 
 ---
 
@@ -10270,7 +10303,6 @@ angle_list : list of numpy.ndarray
   >     This object is modified in place by adding `geoId` and `newIndex` attributes.
   > 
   > Returns
-  > -------
   > object
   >     The modified model object with added `geoId` (list of face IDs) and `newIndex` (integer representing 
   >     the length of the geometry list).
@@ -10284,7 +10316,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='IO_transIO_py_func_modelToFile'></a>`modelToFile`
 - **Type:** Function
 - **Parameters:** model: Any, outputPath: Any, outputType: Any, geoPath: Any, geoType: Any
-- **Returns:** None
+- **Returns:** :
+    None
 - **Comments:**
   > Function:
   > write the space topology data or geometry data to the file
@@ -10301,14 +10334,16 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     None
 
 ---
 
 ###### <a id='IO_transIO_py_func_writeSpc'></a>`writeSpc`
 - **Type:** Function
 - **Parameters:** file_path: Any, model: Any
-- **Returns:** None
+- **Returns:** :
+    None
 - **Comments:**
   > Function:
   > write the string of each space.
@@ -10322,7 +10357,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     None
 
 ---
 
@@ -10345,7 +10381,8 @@ angle_list : list of numpy.ndarray
 ###### <a id='IO__geo_py_func_writeGeo'></a>`writeGeo`
 - **Type:** Function
 - **Parameters:** file_path: Any, model: Any, geoList: Any, mask: Any
-- **Returns:** None
+- **Returns:** :
+    geo file string
 - **Comments:**
   > Function:
   > Get a *.geo file for the geometry library in the model
@@ -10414,14 +10451,16 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     geo file string
 
 ---
 
 ###### <a id='IO__geo_py_func_objToGeo'></a>`objToGeo`
 - **Type:** Function
 - **Parameters:** file_path: Any, geo_path: Any
-- **Returns:** None
+- **Returns:** :
+    None
 - **Comments:**
   > Function:
   > Transform an *.obj file to *.geo file.
@@ -10432,14 +10471,16 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     None
 
 ---
 
 ###### <a id='IO__geo_py_func_geoLegacyToGeo'></a>`geoLegacyToGeo`
 - **Type:** Function
 - **Parameters:** file_path: Any, geo_path: Any
-- **Returns:** None
+- **Returns:** :
+    None
 - **Comments:**
   > Function:
   > Transform a legacy *.geo file to new *.geo file.
@@ -10450,7 +10491,8 @@ angle_list : list of numpy.ndarray
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     None
 
 ---
 
@@ -10515,7 +10557,6 @@ fh,1,12.5,10.7,1.8
   >     for efficient I/O, containing polygon definitions, normals, vertices, and apertures.
   > 
   > Returns
-  > -------
   > list of MoosasGeometry
   >     A list of MoosasGeometry instances constructed from the parsed faces in the .geo file. 
   >     Each geometry includes vertex data, normal vectors, category, ID, and optional holes. 
@@ -10621,7 +10662,8 @@ fh,1,12.5,10.7,1.8
 ###### <a id='IO__geo_py_func__roundPolygons'></a>`_roundPolygons`
 - **Type:** Function
 - **Parameters:** polygons: np.ndarray[pygeos.Geometry], precision: float
-- **Returns:** None
+- **Returns:** :
+        np.ndarray rounded polygons
 - **Comments:**
   > Function:
   > round the coordinates of polygons according to precision.
@@ -10633,14 +10675,23 @@ fh,1,12.5,10.7,1.8
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >         np.ndarray rounded polygons
 
 ---
 
 ###### <a id='IO__geo_py_func__readGeoLegacy'></a>`_readGeoLegacy`
 - **Type:** Function
 - **Parameters:** file_path: Any
-- **Returns:** list[MoosasGeometry]
+- **Returns:** a list of MoosasGeometry objects.
+
+Parameters
+file_path : str
+    Path to the .geo file to be read. The file contains geometric data in a custom plain text format,
+    with face type (cat), ID, normal vector, and vertices defined per face.
+
+Returns
+list[MoosasGeometry]
     A list of MoosasGeometry instances constructed from the parsed faces, each containing
     geometry, identifier, normal vector, and category as specified in the input file.
 - **Comments:**
@@ -10652,11 +10703,18 @@ fh,1,12.5,10.7,1.8
   >     with face type (cat), ID, normal vector, and vertices defined per face.
   > 
   > Returns
-  > -------
   > list[MoosasGeometry]
   >     A list of MoosasGeometry instances constructed from the parsed faces, each containing
   >     geometry, identifier, normal vector, and category as specified in the input file.
   > Returns:
+  > a list of MoosasGeometry objects.
+  > 
+  > Parameters
+  > file_path : str
+  >     Path to the .geo file to be read. The file contains geometric data in a custom plain text format,
+  >     with face type (cat), ID, normal vector, and vertices defined per face.
+  > 
+  > Returns
   > list[MoosasGeometry]
   >     A list of MoosasGeometry instances constructed from the parsed faces, each containing
   >     geometry, identifier, normal vector, and category as specified in the input file.
@@ -10694,7 +10752,6 @@ fh,1,12.5,10.7,1.8
   >     for space and surface properties.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It writes the IDF file to the specified path and prints progress information.
   > Returns:
@@ -10710,7 +10767,6 @@ fh,1,12.5,10.7,1.8
     A URIRef object created from the processed hint string.
 
 Raises
-------
 Exception
     If the input string contains an exclamation mark ('!').
 - **Comments:**
@@ -10722,12 +10778,10 @@ Exception
   >     and have spaces replaced with underscores.
   > 
   > Returns
-  > -------
   > rdflib.term.URIRef
   >     A URIRef object created from the processed hint string.
   > 
   > Raises
-  > ------
   > Exception
   >     If the input string contains an exclamation mark ('!').
   > Returns:
@@ -10735,7 +10789,6 @@ Exception
   >     A URIRef object created from the processed hint string.
   > 
   > Raises
-  > ------
   > Exception
   >     If the input string contains an exclamation mark ('!').
 
@@ -10757,7 +10810,6 @@ Exception
   >         structured according to EnergyPlus Input/Output Reference definitions.
   > 
   >     Returns
-  >     -------
   >     Graph
   >         An RDFlib Graph object representing the IDF data as an OWL ontology. The graph includes classes,
   >         properties, and instances derived from the IDF file, with semantics aligned to the EnergyPlus
@@ -10786,7 +10838,6 @@ Exception
   >     Path to the output file where the generated IDF will be saved.
   > 
   > Returns
-  > -------
   > IDF
   >     An IDF object representing the EnergyPlus input data file, populated with objects 
   >     derived from the input OWL graph and saved to the specified output path.
@@ -10813,7 +10864,8 @@ Exception
 ###### <a id='IO__json_py_func_writeJson'></a>`writeJson`
 - **Type:** Function
 - **Parameters:** file_path: Any, model: Any
-- **Returns:** None
+- **Returns:** :
+    json string of the file
 - **Comments:**
   > Function:
   > Get a json file describe the space topology.
@@ -10860,14 +10912,16 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     json string of the file
 
 ---
 
 ###### <a id='IO__json_py_func_writeGeojson'></a>`writeGeojson`
 - **Type:** Function
 - **Parameters:** file_path: Any, model: Any
-- **Returns:** None
+- **Returns:** :
+    json file string
 - **Comments:**
   > Function:
   > Get a geojson file for the geometry library in the model
@@ -10894,7 +10948,8 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     json file string
 
 ---
 
@@ -10911,7 +10966,6 @@ Exception
   >     Path to the GeoJSON file to be read.
   > 
   > Returns
-  > -------
   > list[MoosasGeometry]
   >     A list of MoosasGeometry objects parsed from the GeoJSON file.
   > Returns:
@@ -10948,7 +11002,6 @@ Exception
   >     within the OBJ file and located in the same directory.
   > 
   > Returns
-  > -------
   > list[MoosasGeometry]
   >     A list of MoosasGeometry instances constructed from the geometry, material properties,
   >     and face data parsed from the OBJ and MTL files. Each MoosasGeometry object contains
@@ -10964,7 +11017,8 @@ Exception
 ###### <a id='IO__obj_py_func__roundPolygons'></a>`_roundPolygons`
 - **Type:** Function
 - **Parameters:** polygons: np.ndarray[pygeos.Geometry], precision: float
-- **Returns:** None
+- **Returns:** :
+        np.ndarray rounded polygons
 - **Comments:**
   > Function:
   > round the coordinates of polygons according to precision.
@@ -10976,7 +11030,8 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >         np.ndarray rounded polygons
 
 ---
 
@@ -11017,7 +11072,6 @@ Exception
   >     This parameter is passed to the `encodeModel` method.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -11039,7 +11093,6 @@ Exception
   >     Serialization format of the file (e.g., 'turtle', 'xml', 'n3'). Default is 'turtle'.
   > 
   > Returns
-  > -------
   > rdflib.Graph
   >     A new instance of the class populated with the parsed data.
   > Returns:
@@ -11066,7 +11119,6 @@ Exception
   >     If True, enables IFC-specific export logic during encoding. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -11091,7 +11143,6 @@ Exception
   >     information, which is used to define properties and relationships in the ontology.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the internal state of the object by adding RDF triples to represent 
   >     the ontology but does not return any value.
@@ -11118,7 +11169,6 @@ Exception
   >     `moosas`, and a method `add(triple)` that accepts an RDF triple.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the state of the instance by adding 
   >     RDF triples representing IFC4.0 ontology elements and their relationships.
@@ -11144,7 +11194,6 @@ Exception
   >     An instance of MoosasModel containing weather data to be encoded, including location and file information.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the internal RDF graph by adding weather-related triples.
   > Returns:
@@ -11169,7 +11218,6 @@ Exception
   >     predicate names and values are corresponding literals to be added as triples.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the instance's RDF graph in place and does not return a value.
   > Returns:
@@ -11194,7 +11242,6 @@ Exception
   >     its properties and geometry in WKT format.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the internal state by adding 
   >     RDF triples to the instance.
@@ -11224,7 +11271,6 @@ Exception
   >     If True, generates IFC-compliant RDF triples for the element, including GlobalID and corresponding IFC types. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the internal RDF graph by adding triples.
   > Returns:
@@ -11250,7 +11296,6 @@ Exception
   >     contains space objects with 'level' and 'id' properties.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the RDF graph in place and does not return any value.
   > Returns:
@@ -11277,7 +11322,6 @@ Exception
   >     normal vector, space membership, and glazing elements.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the internal state by adding RDF triples
   >     representing the IfcRelSpaceBoundary2ndLevel relationship.
@@ -11303,7 +11347,6 @@ Exception
   >     If True, exports the space and associated elements to IFC-compatible RDF triples. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the graph state by adding RDF triples.
   > Returns:
@@ -11327,7 +11370,6 @@ Exception
   >     An optional model used to look up the face by face ID. If provided and a matching geometry is found, it will be returned directly.
   > 
   > Returns
-  > -------
   > MoosasGeometry
   >     A MoosasGeometry object representing the decoded geometry, including face, face ID, category, and any holes.
   > Returns:
@@ -11352,7 +11394,6 @@ Exception
   >     If not provided, a new element will be constructed based on retrieved properties.
   > 
   > Returns
-  > -------
   > MoosasElement or None
   >     The decoded MoosasElement instance if found or successfully created; otherwise, None.
   > Returns:
@@ -11376,7 +11417,6 @@ Exception
   >     The class URI to check against, represented as a URIRef.
   > 
   > Returns
-  > -------
   > bool
   >     True if the subject has the specified class as its type, False otherwise.
   > Returns:
@@ -11402,7 +11442,6 @@ Exception
   >     The property or predicate used to filter the relationships.
   > 
   > Returns
-  > -------
   > list
   >     A list of objects obtained by collecting unique values from the `objects` generator and converting them using `mixItemListToObject`.
   > Returns:
@@ -11426,7 +11465,6 @@ Exception
   >     The object value to match in the RDF triples.
   > 
   > Returns
-  > -------
   > list
   >     A list of subject objects obtained from matching triples, with mixed items converted into objects.
   > Returns:
@@ -11448,7 +11486,6 @@ Exception
   >     The node for which related nodes are to be retrieved. Can be any hashable type representing a subject or object in the triples.
   > 
   > Returns
-  > -------
   > list
   >     A list of nodes that are related to the input node, either as objects in subject-predicate-node triples or as subjects in node-predicate-object triples. Duplicates are removed using a set.
   > Returns:
@@ -11479,7 +11516,6 @@ Exception
   >     If True, exports IFC-related data in the RDF output. Default is False.
   > 
   > Returns
-  > -------
   > MoosasGraph
   >     The generated MoosasGraph object that was serialized to the file.
   > Returns:
@@ -11503,7 +11539,6 @@ Exception
   >     Format of the RDF file (default is "turtle").
   > 
   > Returns
-  > -------
   > MoosasModel
   >     A constructed MoosasModel instance populated with data from the RDF file.
   > Returns:
@@ -11526,7 +11561,8 @@ Exception
 ###### <a id='IO__xml_py_func_writeXml'></a>`writeXml`
 - **Type:** Function
 - **Parameters:** file_path: Any, model: Any, writeGeometry: Any
-- **Returns:** None
+- **Returns:** :
+    ElementTree
 - **Comments:**
   > Function:
   > Get a xml file describe the space topology.
@@ -11597,7 +11633,8 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     ElementTree
 
 ---
 
@@ -11633,7 +11670,6 @@ Exception
   >     Identifier prefix for the generated polygons.
   > 
   > Returns
-  > -------
   > str
   >     Radiance-formatted string representation of the mesh geometry, including material,
   >     polygon identifiers, and vertex coordinates. Returns an empty string if no valid
@@ -11684,7 +11720,6 @@ Exception
   >     Diffuse solar irradiance value (in W/m²). Used only if skyType is "-c". Default is 10000.
   > 
   > Returns
-  > -------
   > str
   >     A formatted string containing the Radiance sky definition commands, including gensky command
   >     and associated glow and source elements for sky and ground.
@@ -11727,7 +11762,6 @@ Exception
   >     The number of reflections to consider in the radiation calculation. Default is 1.
   > 
   > Returns
-  > -------
   > object
   >     The input model with updated space settings including 'zone_summerrad' and 'zone_winterrad'
   >     values representing the total solar radiation for summer and winter periods.
@@ -11754,7 +11788,6 @@ Exception
   >     Reflection coefficient used in radiation calculation. Default is 1.
   > 
   > Returns
-  > -------
   > dict
   >     Updated settings dictionary of the space with 'zone_summerrad' and 'zone_winterrad' keys 
   >     representing total summer and winter radiation values weighted by window areas.
@@ -11768,7 +11801,8 @@ Exception
 ###### <a id='rad_radiation_py_func_positionRadiation'></a>`positionRadiation`
 - **Type:** Function
 - **Parameters:** positionRay: Ray | Iterable[Ray], sky: MoosasCumSky, model: Any, reflection: Any, geo_path: Any
-- **Returns:** None
+- **Returns:** : Iterable[float]
+The return value is unit in kWh/m2
 - **Comments:**
   > Function:
   > Cumulative radiation for positions with factors.
@@ -11776,8 +11810,6 @@ Exception
   > list or ndarry or Ray can be given as positionRay.
   > The return value is unit in kWh/m2
   > Model or geoPath should be provided.
-  > 
-  > -------------------------------------
   > 
   > positionRay: Iterable[Ray] position(origin, factor) to test. Put as much as possible in one coll on this func.
   > sky: MoosasCumSky cumulative sky model we use in this func.
@@ -11787,22 +11819,23 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > : Iterable[float]
+  > The return value is unit in kWh/m2
 
 ---
 
 ###### <a id='rad_radiation_py_func_rayTest'></a>`rayTest`
 - **Type:** Function
 - **Parameters:** rays: Iterable[Ray], model: Any, geo_path: str, ray_path: str
-- **Returns:** None
+- **Returns:** : Iterable[Ray | None]
+if the intersection is valid, the reflection of the ray will be return.
+If not, None will be add.
 - **Comments:**
   > Function:
   > call MoosasRad.exe to test the ray face intersection and reflection.
   > if the ray hit a face: result ray will be the reflection ray of the input ray.
   > if the ray doesnt hit a face: result==None.
   > Model or geoPath should be provided.
-  > 
-  > -------------------------------------
   > 
   > rays: Iterable[Ray] ray to test. Put as much as possible rays in one coll on this func.
   > model: MoosasModel the reflectance test content.
@@ -11811,7 +11844,9 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > : Iterable[Ray | None]
+  > if the intersection is valid, the reflection of the ray will be return.
+  > If not, None will be add.
 
 ---
 
@@ -11828,7 +11863,6 @@ Exception
   >     The geometric model to be written to the Radiance .geo file. The exact type depends on the expected input of `writeGeo`, typically representing a 3D scene or geometry structure.
   > 
   > Returns
-  > -------
   > str
   >     The absolute file path to the generated .geo file.
   > Returns:
@@ -11870,7 +11904,6 @@ Exception
   >     Name of the construction used for window surfaces. Default is "Office_External_Window".
   > 
   > Returns
-  > -------
   > list
   >     A list of IDF objects representing the created thermal surfaces, including interior paired surfaces and any associated window surfaces.
   > Returns:
@@ -11899,7 +11932,6 @@ Exception
   >     The name of the construction used for the fenestration surface. Default is "Office_External_Wall".
   > 
   > Returns
-  > -------
   > list
   >     A list containing one or two FenestrationSurface:Detailed objects created in the IDF. 
   >     Returns two surfaces if the parent element is internal (not outer), otherwise returns one.
@@ -11942,7 +11974,6 @@ Exception
   >     alphanumeric code is generated automatically.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -11971,7 +12002,6 @@ Exception
   >     Defaults to 0.48 if not provided and _type is 'window'.
   > 
   > Returns
-  > -------
   > object
   >     An instance of cls initialized with the created MoosasSettings layer.
   > Returns:
@@ -11996,7 +12026,6 @@ Exception
   >     The IDF object representing the construction to be processed.
   > 
   > Returns
-  > -------
   > cls or None
   >     An instance of the class constructed from the provided IDF construction list,
   >     or None if any layer material cannot be found or is invalid.
@@ -12022,7 +12051,6 @@ Exception
   >     A dictionary mapping old names to new names for renaming references in the IDF.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -12064,7 +12092,6 @@ Exception
   >     and related objects for further processing.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -12093,7 +12120,6 @@ Exception
   >     The Solar Heat Gain Coefficient (SHGC) for the new construction. Default is None.
   > 
   > Returns
-  > -------
   > Construction
   >     The existing construction with closest U-factor match or a newly created 
   >     and added Construction object.
@@ -12122,7 +12148,6 @@ Exception
   >     specifications.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the internal IDF model by applying
   >     schedules, load definitions, HVAC configurations, and zone control settings based on
@@ -12159,7 +12184,6 @@ Exception
   >     Normal vector to define the orientation of the surface. If None, it is automatically determined based on geometry and surface type.
   > 
   > Returns
-  > -------
   > list
   >     A list of IDF objects (surfaces) created, including the main thermal surface and any associated window surfaces. Returns None if the element is invalid or belongs to a void space.
   > Returns:
@@ -12186,7 +12210,6 @@ Exception
   >     if the dot product with the face normal is negative, vertex order is reversed.
   > 
   > Returns
-  > -------
   > None
   >     This function modifies the `obj` in place and does not return a value.
   > Returns:
@@ -12218,7 +12241,6 @@ Exception
   >     The normal vector to the surface face; used during geometry encoding. If not provided, inferred from geometry.
   > 
   > Returns
-  > -------
   > list of Surface
   >     A list containing one or two Surface objects added to the IDF:
   >     - One surface for outer (exterior) parent elements.
@@ -12275,7 +12297,6 @@ Exception
   >     in the format 'sch_xxxx' (where xxxx is a random 4-character code) will be generated.
   > 
   > Returns
-  > -------
   > MoosasSettings
   >     An instance of MoosasSettings with updated parameters representing the constructed 
   >     daily schedule, including proper fields for EnergyPlus-compatible schedule definitions.
@@ -12310,13 +12331,15 @@ Exception
   > Function:
   > Initialize the object with default
   > Parameters:
+  > and optional keyword arguments.
+  > 
+  > Parameters
   > default : SpaceDefault, optional
   >     The default parameter set to copy. If None, defaults to SpaceDefault.
   > **kwargs : dict
   >     Additional keyword arguments to update the parameters; may include 'id'.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -12339,7 +12362,6 @@ Exception
   >     via indexing. Keys in 'objls' are used to extract non-empty values.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with extracted keyword arguments.
   > Returns:
@@ -12357,12 +12379,14 @@ Exception
   > Function:
   > Update the
   > Parameters:
+  > of the object with the provided keyword arguments.
+  > 
+  > Parameters
   > **kwargs : dict
   >     Arbitrary keyword arguments representing the parameters to be updated.
   >     Each key-value pair will be added or updated in the `self.params` dictionary.
   > 
   > Returns
-  > -------
   > self : object
   >     Returns the instance of the object with updated parameters, enabling method chaining.
   > Returns:
@@ -12385,7 +12409,6 @@ Exception
   >     mapping parameter names to their values.
   > 
   > Returns
-  > -------
   > str
   >     A comma-separated string representation of the parameter values.
   > Returns:
@@ -12407,7 +12430,6 @@ Exception
   >     The instance of the class containing a `params` dictionary attribute.
   > 
   > Returns
-  > -------
   > str
   >     A string starting with '!' followed by comma-separated parameter keys.
   > Returns:
@@ -12425,6 +12447,9 @@ Exception
   > Function:
   > Apply
   > Parameters:
+  > to an IDF object, optionally renaming fields.
+  > 
+  > Parameters
   > idf : pyenergyplus.idf.IDF
   >     The IDF object to which the parameters will be applied.
   > rename : dict, optional
@@ -12432,7 +12457,6 @@ Exception
   >     If not provided, no renaming is performed.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return a value. It modifies the `idf` object in place.
   > Returns:
@@ -12454,7 +12478,6 @@ Exception
   >     The instance of ThermalSettings to represent as a string.
   > 
   > Returns
-  > -------
   > str
   >     A string representation of the ThermalSettings object, specifically the string representation of its `params` attribute.
   > Returns:
@@ -12481,7 +12504,6 @@ Exception
   >     Additional keyword arguments to be passed to the parent class constructor.
   > 
   > Returns
-  > -------
   > None
   >     This method does not return any value.
   > Returns:
@@ -12503,7 +12525,6 @@ Exception
   >     The instance of the class containing `params` and `load` attributes.
   > 
   > Returns
-  > -------
   > str
   >     Concatenated string representation of `self.params` and `self.load`.
   > Returns:
@@ -12554,7 +12575,6 @@ Exception
   >     The precision to which the numbers are to be rounded down.
   > 
   > Returns
-  > -------
   > float or numpy.ndarray
   >     The rounded number or array, where each element is rounded down to the nearest multiple of precision.
   > Returns:
@@ -12629,7 +12649,6 @@ Exception
   >     If True, sets the year to 2016 (leap year); otherwise, sets year to 2017.
   > 
   > Returns
-  > -------
   > MoosasDateTime
   >     A new instance of MoosasDateTime with the specified date and time components.
   > Returns:
@@ -12656,7 +12675,6 @@ Exception
   >     The pickle protocol version used for serialization.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing the class type and a tuple of arguments (month, day, hour, minute) 
   >     required to reconstruct the instance during unpickling.
@@ -12682,7 +12700,6 @@ Exception
   >     Boolean to note whether the DateTime is part of a leap year. Default is False.
   > 
   > Returns
-  > -------
   > Ladybug Datetime
   >     A DateTime object corresponding to the given hour of the year.
   > Returns:
@@ -12706,7 +12723,6 @@ Exception
   >     Boolean indicating whether the datetime is in a leap year. Default is False.
   > 
   > Returns
-  > -------
   > LadybugDatetime
   >     A Ladybug Datetime object corresponding to the given minute of the year.
   > Returns:
@@ -12744,7 +12760,6 @@ Exception
   >     A ladybug Time object.
   > 
   > Returns
-  > -------
   > DateTime
   >     A new DateTime object created from the given Date and Time.
   > Returns:
@@ -12915,7 +12930,6 @@ Exception
   >     Boolean to indicate whether the date is in a leap year (2016) or not (2017). Default is False.
   > 
   > Returns
-  > -------
   > date
   >     A date object representing the specified day in either a leap year (2016) or a common year (2017).
   > Returns:
@@ -12942,7 +12956,6 @@ Exception
   >     The pickle protocol used for serialization.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing the class type and a tuple of arguments (month, day, leap_year) 
   >     to be passed to __new__ upon unpickling.
@@ -13058,7 +13071,6 @@ Exception
   >     The minute of the time. Default is 0.
   > 
   > Returns
-  > -------
   > time
   >     A new instance of Ladybug Time with the specified hour and minute.
   > Returns:
@@ -13085,7 +13097,6 @@ Exception
   >     The pickle protocol version used for serialization.
   > 
   > Returns
-  > -------
   > tuple
   >     A tuple containing the class type and a tuple of arguments (hour, minute) 
   >     to be passed to __new__ upon unpickling.
@@ -13111,7 +13122,6 @@ Exception
   >     - 'minute' (int, optional): Minute value between 0-59. Default is 0.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with the given hour and minute.
   > Returns:
@@ -13133,7 +13143,6 @@ Exception
   >     An integer value representing the minute of the day, in the range 0 <= mod < 1440.
   > 
   > Returns
-  > -------
   > Ladybug Time
   >     A Time object corresponding to the given minute of the day.
   > Returns:
@@ -13160,7 +13169,6 @@ Exception
   >     Default is False.
   > 
   > Returns
-  > -------
   > Time
   >     A Ladybug Time object representing the given time.
   > Returns:
@@ -13182,7 +13190,6 @@ Exception
   >     An array of 2 integers ordered as follows: (hour, minute).
   > 
   > Returns
-  > -------
   > LadybugTime
   >     A new instance of Ladybug Time initialized with the given hour and minute.
   > Returns:
@@ -13336,7 +13343,6 @@ Exception
   >     The message string associated with the instance.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -13359,7 +13365,6 @@ Exception
   >     The instance of the FileError exception.
   > 
   > Returns
-  > -------
   > str
   >     A string in the format '{execution}: {message}', where 'execution' and 'message' 
   >     are attributes of the FileError instance.
@@ -13387,7 +13392,6 @@ Exception
   >     The file to be assigned to the instance variable.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -13430,7 +13434,6 @@ Exception
   >     A description or explanation indicating the reason for the instance's state or creation.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return any value.
   > Returns:
@@ -13453,7 +13456,6 @@ Exception
   >     Contains attributes `geometry` and `reason` that describe the error.
   > 
   > Returns
-  > -------
   > str
   >     A formatted string describing the error in the form "GeometryError: {geometry} is invalid: {reason}".
   > Returns:
@@ -13482,7 +13484,6 @@ Exception
   >     A string describing the reason associated with the function.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -13504,7 +13505,6 @@ Exception
   >     The instance of TopologyError.
   > 
   > Returns
-  > -------
   > str
   >     A formatted string describing the error, including the function name and reason.
   > Returns:
@@ -13542,7 +13542,6 @@ Exception
   >     as values, and others are used as keys.
   > 
   > Returns
-  > -------
   > dict
   >     A nested dictionary where each key is formed by joining non-'zone_' column values 
   >     with underscores, and each value is a dictionary mapping 'zone_' column names to 
@@ -13571,7 +13570,6 @@ Exception
   >     Default is the global `template` dictionary.
   > 
   > Returns
-  > -------
   > list
   >     List of template values whose names match any of the provided tags via regex search.
   > Returns:
@@ -13626,7 +13624,6 @@ Exception
   >     of the current file's directory. Will be converted to an absolute path.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -13646,7 +13643,6 @@ Exception
   >     Path to the directory whose files are to be removed.
   > 
   > Returns
-  > -------
   > list
   >     A list of None values, one for each file removed (result of os.remove calls).
   > Returns:
@@ -13670,7 +13666,6 @@ Exception
   >     it will be created.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -13693,7 +13688,6 @@ Exception
   >     The string to check for file path separators.
   > 
   > Returns
-  > -------
   > bool
   >     True if the string contains '\' or '/', False otherwise.
   > Returns:
@@ -13777,7 +13771,6 @@ Exception
   >     The number of characters in the generated code (excluding the '0x' prefix).
   > 
   > Returns
-  > -------
   > str
   >     A string representing the generated code, prefixed with '0x'.
   > Returns:
@@ -13800,7 +13793,6 @@ Exception
   >     Variable length argument list of integers to be encoded.
   > 
   > Returns
-  > -------
   > str
   >     A string starting with '0x' followed by encoded characters representing the input integers.
   >     The encoding uses digits 0-9 and lowercase letters 'a' to 'k' (first 11 ASCII lowercase letters).
@@ -13814,12 +13806,11 @@ Exception
 ###### <a id='utils_tools_py_func_searchBy'></a>`searchBy`
 - **Type:** Function
 - **Parameters:** attribute: str, searchdata: Any, searchList: Any, earlyEnd: Any, asObject: Any
-- **Returns:** None
+- **Returns:** : list of indexes that match the search data or object (if asObject==True)
 - **Comments:**
   > Function:
   > search any data of any attribute in any enumerate object.
   > 
-  > ---------------------------------
   > attribute: attribute to search, limitted to 1.
   > searchdata: any data to match, you can give any type and any number of items.
   > searchlist: list to search for the data.
@@ -13828,7 +13819,7 @@ Exception
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > : list of indexes that match the search data or object (if asObject==True)
 
 ---
 
@@ -13849,7 +13840,6 @@ Exception
   >     The function recursively processes its children and attributes.
   > 
   > Returns
-  > -------
   > dict or str
   >     A dictionary representation of the XML structure where each tag becomes a key.
   >     If an element has no children, its text content is returned as a string.
@@ -13881,7 +13871,6 @@ Exception
   >         comments starting with '!' and data items separated by commas.
   >     
   >     Returns
-  >     -------
   >     list[list[list[str]]]
   >         A list of blocks, where each block is a list of lines, and each line is a list of strings
   >         representing the parsed data items. Empty lines or comment-only lines are excluded.
@@ -13934,7 +13923,6 @@ Exception
   >     Operating temperature of the zone in degrees Celsius. Default is 27.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -13973,7 +13961,6 @@ Exception
   >     It is expected to have a `floor` attribute with a `getWeightCenter` method.
   > 
   > Returns
-  > -------
   > Vector
   >     A Vector object representing the weight center of the floor.
   > Returns:
@@ -14003,7 +13990,6 @@ Exception
   >     - self.area (float): Floor area of the zone in square meters.
   > 
   > Returns
-  > -------
   > float
   >     The total heat load in watts (W), calculated as the sum of solar, occupant,
   >     equipment, and lighting heat gains.
@@ -14030,7 +14016,6 @@ Exception
   >     'zone_equipment', and 'zone_lighting'.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It prints the heat load details to stdout.
   > Returns:
@@ -14061,7 +14046,6 @@ Exception
   >     - edge (pygeos geometry): Geometry representing the zone boundary; must have `force_2d()` method and coordinates accessible via `pygeos.get_coordinates()`.
   > 
   > Returns
-  > -------
   > str
   >     A comma-separated string containing the zone name, index, heat load, temperature,
   >     volume, position coordinates (x, y, z), and flattened boundary polygon coordinates in meters (m),
@@ -14102,7 +14086,6 @@ Exception
   >     Pressure difference across the path, used in airflow calculations. Default is 0.0.
   > 
   > Returns
-  > -------
   > None
   >     This method initializes the object and does not return a value.
   > Returns:
@@ -14127,7 +14110,6 @@ Exception
   >     compatible with pygeos, representing a 3D planar face.
   > 
   > Returns
-  > -------
   > float
   >     The length (magnitude) of the vector representing the width of the face, computed as the 
   >     distance between the first and last points in the sorted 2D projection of the face's 
@@ -14154,7 +14136,6 @@ Exception
   >     `area3d` and `width` attributes used in the computation.
   > 
   > Returns
-  > -------
   > float
   >     The height of the path, computed as the 3D area divided by the width.
   > Returns:
@@ -14176,7 +14157,6 @@ Exception
   >     The instance of the class containing this property. Assumes the instance has a method `getWeightCenter`.
   > 
   > Returns
-  > -------
   > Vector
   >     A Vector object representing the weight center position.
   > Returns:
@@ -14208,7 +14188,6 @@ Exception
   >     - winType (int or str): Type identifier for the window or opening.
   > 
   > Returns
-  > -------
   > str
   >     A comma-separated string containing the formatted path data, including generated ID,
   >     dimensions, position, zone indices, pressure, and window type.
@@ -14239,7 +14218,6 @@ Exception
   >     face data via `getAllFaces()`.
   > 
   > Returns
-  > -------
   > None
   >     This method does not return a value.
   > Returns:
@@ -14267,7 +14245,6 @@ Exception
   >     A coefficient representing the aerodynamic properties of the object.
   > 
   > Returns
-  > -------
   > None
   >     This method modifies the `paths` attribute in place and does not return a value.
   > Returns:
@@ -14291,7 +14268,6 @@ Exception
   >     The file is parsed to extract heat data which is then applied to zones.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the `heatLoad` attribute of 
   >     each zone in `self.zones` if the zone's username matches an entry in the heat info.
@@ -14366,7 +14342,6 @@ Exception
   >     Empirical exponent related to altitude effects on wind pressure.
   > 
   > Returns
-  > -------
   > list of AfnPath
   >     The input list of AfnPath objects with updated `pressure` attributes.
   > Returns:
@@ -14390,7 +14365,6 @@ pathList : list of AfnPath
   >     A building model object containing a list of spaces (spaceList). The model is used to extract spaces and their glazing elements to construct zones and airflow paths.
   > 
   > Returns
-  > -------
   > zoneList : list of AfnZone
   >     List of AfnZone objects created from the spaces in the model. Each zone is assigned a unique project index.
   > pathList : list of AfnPath
@@ -14421,7 +14395,6 @@ pathList : list of AfnPath
   >     List of AfnZone objects, each having an `id` attribute used to map space IDs to zone indices.
   > 
   > Returns
-  > -------
   > list of AfnPath
   >     Filtered list of AfnPath objects with valid spaces (non-empty), where `fromZone` 
   >     and `toZone` are set to the corresponding zone indices from `zoneList`. Paths 
@@ -14443,14 +14416,10 @@ pathList : list of AfnPath
   > Build *.net file from model or pathList/zoneList.
   > It is the input for MoosasAFN.exe and record zone and path data.
   > model and pathList/zoneList cannot be all None.
-  > ------------------------------------------------------
-  > 
   > model : MoosasModel by transforming.transform()
   > pathList : you can construct AfnPath by getZoneAndPath() method and edit somthing.
   > zoneList : you can construct AfnZone by getZoneAndPath() method and edit somthing.
   > file_path : If None, the file string will be returned directly.
-  > ------------------------------------------------------
-  > 
   > The network file can be decoded like this:
   > ! All line with the prefix "!" are annotations and will be ignored.
   > ! Zone Data or Path Data are identified be the length of the line, so dont worry about that.
@@ -14460,7 +14429,6 @@ pathList : list of AfnPath
   > ! pathName,pathIndex,height,width,positionX,positionY,positionZ,fromZone,toZone,pressure (len==10)
   > BedroomWin0, p01, 1.8, 1.2, 17.4, 19.1, 3.6, -1, 2, 12.5
   > ....
-  > ------------------------------------------------------
   > Parameters:
   > No parameter descriptions.
   > Returns:
@@ -14484,7 +14452,6 @@ pathList : list of AfnPath
   >     List of zone objects. Each zone object must have an 'id' attribute. Zones not connected to the ambient (index -1) are considered invalid.
   > 
   > Returns
-  > -------
   > tuple of (list of AfnPath, list of AfnZone)
   >     A tuple containing the filtered pathList and zoneList with unconnected (invalid) zones and their associated paths removed.
   >     Zone indices in paths are remapped to reflect the new positions after deletion.
@@ -14530,7 +14497,6 @@ pathList : list of AfnPath
   >     Custom file path to save simulation results. If not specified, defaults to the project directory.
   > 
   > Returns
-  > -------
   > list of str
   >     A list containing the path(s) to the generated *.prj file(s).
   > Returns:
@@ -14560,7 +14526,6 @@ pathList : list of AfnPath
   >     Output file path for the generated zone info file. If not specified, a temporary file path is created.
   > 
   > Returns
-  > -------
   > str
   >     The file path to the generated zone info file containing zone name, heat load, and user-defined name in CSV format.
   > Returns:
@@ -14605,7 +14570,6 @@ pathList : list of AfnPath
   >     Path to the response file containing additional input for the simulation.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value.
   > Returns:
@@ -14672,7 +14636,6 @@ pathList : list of AfnPath
   >     .lfr and .nfr files are expected to be in the same directory with matching base name.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     A 2D square matrix of shape (n, n), where n is the number of zones (rooms) plus ambient.
   >     The matrix represents airflow rates between zones in cubic meters per hour (m³/h),
@@ -14702,7 +14665,6 @@ rear : str
   >     Path to the project file to be read and split.
   > 
   > Returns
-  > -------
   > head : str
   >     Content of the file from the beginning up to and including the line after the 'zones' line.
   > temp : str
@@ -14734,7 +14696,6 @@ rear : str
   >     Path to the project file to be read.
   > 
   > Returns
-  > -------
   > tuple of numpy.ndarray
   >     A tuple containing two arrays:
   >     - zone_volumes (numpy.ndarray): Array of zone volumes extracted from column 8.
@@ -14766,7 +14727,6 @@ rear : str
   >     The trailing content to write after the temperature section.
   > 
   > Returns
-  > -------
   > str
   >     The file path that was written to.
   > Returns:
@@ -14791,7 +14751,6 @@ rear : str
   >     Path to the input text file containing the CONTAMW simulation results.
   > 
   > Returns
-  > -------
   > tuple of (numpy.ndarray, numpy.ndarray, numpy.ndarray)
   >     A tuple containing:
   >     - First column (index 1) of the parsed data as strings: numpy.ndarray of str
@@ -14841,6 +14800,9 @@ rear : str
   > Function:
   > Initialize a ZoneResult instance with optional
   > Parameters:
+  > .
+  > 
+  > Parameters
   > name : str, optional
   >     Name of the zone. Default is None.
   > heat : float, optional
@@ -14851,7 +14813,6 @@ rear : str
   >     User-defined name for the zone. Default is None.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -14892,7 +14853,6 @@ rear : str
   >     Convergence criterion; simulation stops when residual falls below this value.
   > 
   > Returns
-  > -------
   > list of ZoneResult
   >     A list of ZoneResult objects, each representing the simulation result for a zone.
   > Returns:
@@ -14939,7 +14899,6 @@ rear : str
   >     Convergence threshold. Iteration stops when mean absolute residual (temperature and airflow) falls below this value.
   > 
   > Returns
-  > -------
   > list[ZoneResult]
   >     List of ZoneResult objects containing per-zone results including:
   >     - temperature history (in °C)
@@ -14966,7 +14925,6 @@ rear : str
   > Function:
   > run and read the AirFlowNetwork result of a *.prj file.
   > 
-  > -----------------------------------------
   > prjFile: path of the prj file. the *.lfr file should be in the same directory and has same basename
   > 
   > return: None
@@ -14997,7 +14955,6 @@ rear : str
   >     - 1 column: [roomheatload] (must match project zone order)
   > 
   > Returns
-  > -------
   > list of ZoneResult
   >     A list of ZoneResult objects containing zone name, volume, heat load, and user-defined name.
   > Returns:
@@ -15021,7 +14978,6 @@ rear : str
   >     Path to the input project file for the simulation.
   > 
   > Returns
-  > -------
   > bool
   >     True if the execution command was successfully called, False if either the executable or input file does not exist.
   > Returns:
@@ -15038,7 +14994,6 @@ rear : str
   > Function:
   > read *.lfr file and translate the mass flow to volumetric flow
   > 
-  > -----------------------------------------
   > prjFile: path of the prj file. the *.lfr file should be in the same directory and has same basename
   > 
   > netFile: optional network file to name the zones and paths
@@ -15077,7 +15032,6 @@ rear : str
   >     from outside air.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     Array of indoor temperatures in Kelvin, calculated based on energy balance.
   >     The result is obtained by solving a linear system derived from the modified
@@ -15117,7 +15071,6 @@ rear : str
   >     The path of the file to wait for.
   > 
   > Returns
-  > -------
   > bool
   >     True if the file exists within the waiting period.
   > Returns:
@@ -15143,7 +15096,6 @@ rear : str
   >     `userName`, `ACH` (list), and `temperature` (list).
   > 
   > Returns
-  > -------
   > str
   >     A string representation of the CSV data, with rows separated by newlines
   >     and columns separated by commas.
@@ -15185,7 +15137,11 @@ rear : str
 ###### <a id='vent_ventXgb_py_func__calculate_orientation'></a>`_calculate_orientation`
 - **Type:** Function
 - **Parameters:** normal: Any
-- **Returns:** int
+- **Returns:** a 3-element array-like 
+    containing the x, y, z components of the vector.
+
+Returns
+int
     The orientation angle in degrees, ranging from 0 to 360, representing 
     the compass direction of the facade. Returns 0 if the normal is parallel 
     to the positive z-axis ([0,0,1]).
@@ -15199,12 +15155,15 @@ rear : str
   >     containing the x, y, z components of the vector.
   > 
   > Returns
-  > -------
   > int
   >     The orientation angle in degrees, ranging from 0 to 360, representing 
   >     the compass direction of the facade. Returns 0 if the normal is parallel 
   >     to the positive z-axis ([0,0,1]).
   > Returns:
+  > a 3-element array-like 
+  >     containing the x, y, z components of the vector.
+  > 
+  > Returns
   > int
   >     The orientation angle in degrees, ranging from 0 to 360, representing 
   >     the compass direction of the facade. Returns 0 if the normal is parallel 
@@ -15245,7 +15204,6 @@ rear : str
   > Function:
   > Call xgboost for pressure prediction.
   > 
-  > ----------------------------------
   > It has 2 workflow that:
   > xgbInput: str input file path
   > xgbOutput: str output file path
@@ -15255,7 +15213,6 @@ rear : str
   > XgbOutput: None
   > and return the output matrix as np.ndarry
   > 
-  > -----------------------------------
   > It has 5 inputs as:
   > [WidthToDepth, heightToDepth, theta, height, horizon]
   > WidthToDepth: BuildingWidth/BuildingDepth considering the glazing orientation
@@ -15264,7 +15221,6 @@ rear : str
   > height: aperture vertical location of the facade, standardize (0..1)
   > horizon: aperture horizontal location of the facade, standardize (0..1)
   > 
-  > ------------------------------------
   > The output value is the Wind Pressure Coefficient (Wp) which can be used to calculate pressure:
   > 
   > P = Wp * airDensity * velocity^2 * ((altitude/10)^(alpha * 2)) / 2
@@ -15312,7 +15268,6 @@ rear : str
   >     If True, displays the plot. Default is True.
   > 
   > Returns
-  > -------
   > myfig : matplotlib.figure.Figure
   >     The current figure object containing the plot.
   > Returns:
@@ -15352,7 +15307,6 @@ rear : str
   >     Whether to fill the interior of the shapes. Default is False.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It renders a plot using matplotlib.
   > Returns:
@@ -15378,7 +15332,6 @@ rear : str
   >     Color of the line to be plotted. Default is 'black'.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the current matplotlib plot.
   > Returns:
@@ -15402,7 +15355,6 @@ rear : str
   >     RGB color tuple to fill the patch. If not provided, defaults to no fill color.
   > 
   > Returns
-  > -------
   > None
   >     This function does not return any value. It modifies the current matplotlib plot.
   > Returns:
@@ -15440,7 +15392,6 @@ rear : str
   >     Initial cumulative value to assign to the instance. Default is None.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -15464,7 +15415,6 @@ rear : str
   >     End time of the period. If DateTime, converted to hour of year (hoy); if int, assumed to be hour of year.
   > 
   > Returns
-  > -------
   > cls
   >     A new instance of the class initialized with the normalized cumulative value over the specified period.
   > Returns:
@@ -15494,7 +15444,6 @@ rear : str
   >     If int, it is interpreted as an hour index (1-8760). Default is None.
   > 
   > Returns
-  > -------
   > MoosasCumSky or list[MoosasCumSky]
   >     A single MoosasCumSky object if one period is requested, otherwise a list of MoosasCumSky objects,
   >     each representing cumulative sky data for the corresponding time period.
@@ -15546,7 +15495,6 @@ rear : str
   >     Atmospheric pressure at the station in hPa, evaluated and rounded to 2 decimal places.
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -15558,7 +15506,15 @@ rear : str
 ###### <a id='weather_dest_py_class_Location_method___str__'></a>`__str__`
 - **Type:** Instance Method
 - **Parameters:** self: Any
-- **Returns:** str
+- **Returns:** a comma-separated string of the object's attributes, including stationId, city, state, 
+latitude, longitude, altitude, and pressure.
+
+Parameters
+self : object
+    The instance of the class containing the attributes to be converted to a string.
+
+Returns
+str
     A comma-separated string representation of the object's attributes.
 - **Comments:**
   > Function:
@@ -15568,10 +15524,17 @@ rear : str
   >     The instance of the class containing the attributes to be converted to a string.
   > 
   > Returns
-  > -------
   > str
   >     A comma-separated string representation of the object's attributes.
   > Returns:
+  > a comma-separated string of the object's attributes, including stationId, city, state, 
+  > latitude, longitude, altitude, and pressure.
+  > 
+  > Parameters
+  > self : object
+  >     The instance of the class containing the attributes to be converted to a string.
+  > 
+  > Returns
   > str
   >     A comma-separated string representation of the object's attributes.
 
@@ -15592,7 +15555,6 @@ rear : str
   >     A comma-separated string containing at least five values to be used as arguments for initializing the class instance.
   > 
   > Returns
-  > -------
   > object or None
   >     An instance of the class initialized with the split string values if there are at least five elements; otherwise, None.
   > Returns:
@@ -15634,7 +15596,6 @@ rear : str
   >     The ID of the weather station to load data for. Used to locate the corresponding CSV file and retrieve station location.
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -15680,7 +15641,6 @@ rear : str
   >     different meteorological variables.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary containing the following keys and corresponding data arrays:
   >     - 'hoy' (array-like): Hour of the year (int, 0-8760).
@@ -15737,6 +15697,9 @@ rear : str
   > Function:
   > Initialize a SunPosition object with solar position
   > Parameters:
+  > .
+  > 
+  > Parameters
   > datetime : DateTime
   >     The date and time for which the sun position is calculated. This attribute is read-only.
   > altitude : float
@@ -15751,7 +15714,6 @@ rear : str
   >     A placeholder for metadata or additional data associated with the sun position (default is None).
   > 
   > Returns
-  > -------
   > None
   >     This constructor does not return a value.
   > Returns:
@@ -15787,6 +15749,9 @@ rear : str
   > Function:
   > Initialize a Sunpath object with geographic and time-related
   > Parameters:
+  > .
+  > 
+  > Parameters
   > latitude : float
   >     The latitude of the location in degrees. Must be between -90 and 90.
   > longitude : float
@@ -15801,7 +15766,6 @@ rear : str
   >     The end day of daylight saving time. If int, interpreted as hour of the year (HOY) (default: None).
   > 
   > Returns
-  > -------
   > None
   > Returns:
   > None
@@ -15825,7 +15789,8 @@ rear : str
 ###### <a id='weather_directsky_py_class_MoosasDirectSky_method_sunAtDateTime'></a>`sunAtDateTime`
 - **Type:** Instance Method
 - **Parameters:** self: Any, datetime: DateTime
-- **Returns:** None
+- **Returns:** :
+    A sun object for the input datetime.
 - **Comments:**
   > Function:
   > Get Sun for a specific datetime.
@@ -15838,7 +15803,8 @@ rear : str
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     A sun object for the input datetime.
 
 ---
 
@@ -15857,7 +15823,6 @@ rear : str
   >     If True, calculates sun positions for a leap year (8761 hours), otherwise for a standard year (8760 hours). Default is False.
   > 
   > Returns
-  > -------
   > list of SunPosition
   >     A list of SunPosition objects representing the sun's position for each hour of the year.
   > Returns:
@@ -15875,11 +15840,13 @@ rear : str
   > Function:
   > Calculate solar geometry
   > Parameters:
+  > for a given date and time.
+  > 
+  > Parameters
   > datetime : DateTime
   >     The date and time for which to calculate solar geometry, typically including year, month, day, hour, minute, and second.
   > 
   > Returns
-  > -------
   > dict
   >     A dictionary containing calculated solar geometry parameters such as solar zenith angle, solar azimuth angle, and other relevant angles.
   > Returns:
@@ -15920,7 +15887,8 @@ rear : str
 ###### <a id='weather_directsky_py_func__days_from_010119'></a>`_days_from_010119`
 - **Type:** Function
 - **Parameters:** year: Any, month: Any, day: Any
-- **Returns:** None
+- **Returns:** :
+    The number of days since 01-01-1900 to the provided date
 - **Comments:**
   > Function:
   > Calculate the number of days from 01-01-1900 to the provided date.
@@ -15932,7 +15900,8 @@ rear : str
   > Parameters:
   > No parameter descriptions.
   > Returns:
-  > None
+  > :
+  >     The number of days since 01-01-1900 to the provided date
 
 ---
 
@@ -16033,7 +16002,6 @@ rear : str
   >     Path to the input EPW (EnergyPlus Weather) file.
   > 
   > Returns
-  > -------
   > str
   >     Path to the generated WEA file.
   > Returns:
@@ -16058,7 +16026,6 @@ rear : str
   >     Path to the weather file input for gendaymtx, typically in EPW or WEATHER format.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     A 2D array of shape (145, 8760) representing the cumulative sky radiation in kWh/m²,
   >     with rows corresponding to sky patches and columns to hourly timesteps.
@@ -16084,7 +16051,6 @@ rear : str
   >     Name of the city to assign in the location data. If not provided, the original city name from the EPW file is retained.
   > 
   > Returns
-  > -------
   > str
   >     The station ID extracted from the EPW file's location data.
   > Returns:
@@ -16108,7 +16074,6 @@ rear : str
   >     Array of observed radiation values used for correction.
   > 
   > Returns
-  > -------
   > numpy.ndarray
   >     Corrected radiation values after applying the scaling factor derived from observed and calculated data.
   > Returns:
