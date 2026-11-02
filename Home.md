@@ -142,7 +142,7 @@ The current transformation options are:
 | `attach_shading` | `False` | Retain unused faces as shading or thermal mass. |
 | `divided_zones` | `False` | Convexify complex zones. |
 | `simplify_boundary` | `False` | Simplify source boundaries before generation. |
-| `insert_core` | `False` | Insert a minimal core into eligible boundaries. |
+| `insert_core` | `False` | Generate offset perimeter/core thermal zones and AirBoundary partitions; automatically enables spatial division. No physical core is inserted. |
 | `standardize` | `False` | Standardize the finalized model geometry. |
 
 Example with explicit processing choices:
@@ -160,6 +160,33 @@ model = transform("massing.obj", options=options)
 
 Do not use model-file formats such as RDF, XML, JSON, or IDF as transformation
 inputs. Those formats enter through `MoosasModel.load()`.
+
+Convex partitioning uses robust XY orientation predicates from GEOS, without
+coordinate-dependent collinearity thresholds or geometric snapping. Segment
+intersection includes endpoint contact, collinear overlap, and zero-length
+segments. Partition diagonals must be strictly internal: polygon edges,
+boundary overlaps, and diagonals passing through another boundary vertex are
+not accepted. Concave-vertex detection uses the same orientation predicate.
+The shortest-valid-diagonal strategy is unchanged; correcting these predicates
+can change the resulting partition count.
+
+Wall loops alone do not define enclosed spaces. Open-to-sky courtyards remain
+holes in the surrounding building footprint, but are neither emitted as spaces
+or voids nor convex-partitioned by `divided_zones`. Physical overhead coverage is
+checked across higher storeys, so a roofed multi-storey atrium can still be
+assembled from stacked voids. Opaque roofs and glazed skylights count as cover;
+shading-only faces and air boundaries do not.
+
+The default coordinate and recognition precision is **0.001 m (1 mm)**,
+controlled by `geom.POINT_PRECISION`. GEO import retains its existing
+coordinate-clustering and floor-quantization rules at this precision.
+Wall-projection intersections, topology nodes, preprocessing height groups,
+and IDF vertex output use the same precision. In particular, wall splitting
+must not use a coarser intersection grid, which can shift shared junctions
+and merge adjacent room contours. Area, minimum room dimensions, and angular
+thresholds are unchanged. Rebuild models from their original
+geometry sources to benefit from the finer precision: loading an existing
+model or IDF cannot restore coordinates already discarded.
 
 ### Building Model
 
@@ -218,6 +245,49 @@ MoosasPy reads and writes EnergyPlus 26.1 IDF files using the bundled 26.1
 `Energy+.idd`. Older IDFs must first be migrated with the official EnergyPlus
 Transition chain. MoosasPy does not provide an automatic legacy-IDF fallback.
 
+Exported surface vertices use `GlobalGeometryRules.Vertex Entry Direction =
+Counterclockwise`, viewed from outside the owning zone. Floors point downward;
+ceilings and roofs point upward, preserving the slope of inclined faces. Walls
+point out of the zone, windows follow their host surface, and paired interzone
+surfaces have opposite normals. The geometry projection basis is right-handed;
+rebuild models from source geometry rather than reusing caches made with the
+previous projection convention.
+
+Ground floors retain the mapped template's ground method, construction, and
+matching site ground-temperature object, rather than using the generic wall
+U-value. `Ground` uses `Site:GroundTemperature:BuildingSurface`;
+`GroundFCfactorMethod` uses the template F-factor and FC-factor temperatures.
+For each continuous slab, actual exposed perimeter (including courtyards, not
+shared edges) is allocated to floor faces by area. Each construction's area
+matches its face. If allocated perimeter exceeds the face's geometric perimeter,
+it is capped and the local F-factor scaled inversely, preserving total F*P and
+uniform equivalent resistance. This avoids negative resistance in tiny thermal
+partitions. Disconnected slabs, elevations, and different template F-factors are
+handled separately. Model vertices and wall segmentation are not changed.
+Ground-floor seams within `geom.POINT_PRECISION` (0.001 m) are accepted:
+overlap is tested on the original footprints after each is inset by half
+that tolerance, not inferred from precision-grid union area differences.
+Larger overlaps raise an error naming both surfaces and zones. Perimeter
+allocation is normalized by the sum of the member face areas, preserving
+total F*P despite seam and grid-overlay area differences.
+
+If a mapped template zone has no ground floor, its ground method can be inherited
+from other template zones only when unambiguous. Ambiguous methods,
+missing/incompatible constructions, and unsupported Foundation/preprocessor
+methods raise an export error. Missing ground temperatures produce a warning;
+the adapter does not invent them or reinterpret FC-factor temperatures.
+
+After export, construction and material definitions that are not reachable from
+remaining IDF consumers are removed using IDD references. References from internal
+mass, window shading, and control objects are included, not just surface layers.
+
+Template-based export retains `DesignSpecification:OutdoorAir`'s calculation
+method, independent per-person, per-area, per-zone and air-change rates, and
+schedule. Zero-valued components do not overwrite other components, and `Sum`
+or `Maximum` remain evaluated by EnergyPlus. `zone_pfav` records the per-person
+component in m3/(h person), not an aggregation of these rates. Model-authored
+templates can still set the per-person rate explicitly.
+
 ### Apply Thermal Settings
 
 Each `MoosasSpace` receives a default residential template during model
@@ -251,7 +321,7 @@ Important energy-setting fields include:
 | `zone_infiltration`, `zone_nightACH` | Infiltration and night ventilation rates. |
 | `zone_template` | Applied template identifier. |
 
-Building templates are stored in `MoosasPy/db/building_template.csv`; schedule
+Building templates are stored in `MoosasPy/db/building_template.json`; schedule
 libraries are stored under `MoosasPy/db/schedule/`.
 
 ### Weather Data
