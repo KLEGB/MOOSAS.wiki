@@ -15,6 +15,9 @@ or a portable Python distribution.
 ```text
 MoosasPy/
 |-- model/                 Building model and model-file I/O
+|   |-- boundary.py        MoosasFloor/MoosasEdge, aggregated space boundaries
+|   |-- container.py       Model-level collections and geometry registry
+|   |-- space.py           MoosasSpace, enclosure topology, and zone settings
 |   `-- io/                RDF, XML, JSON, IDF, graph, gbXML, and IFC adapters
 |-- transform/             Geometry-to-model transformation pipeline
 |   |-- importers/         GEO, OBJ, and STL readers
@@ -28,9 +31,8 @@ MoosasPy/
 |   |-- weather/           Weather records, EPW preparation, and sky models
 |   `-- coupling/          Cross-domain workflows
 |-- utils/                 Shared constants, paths, errors, and utilities
-|-- db/                    Templates, schedules, weather, and EnergyPlus data
+|-- db/                    Templates, weather, and EnergyPlus data
 |-- libs/                  Packaged native executables and support files
-|-- data/                  Legacy runtime examples
 `-- __temp__/              Runtime workspace; not included in distributions
 ```
 
@@ -41,6 +43,25 @@ The three main public API areas are:
 | `MoosasPy.transform` | Convert GEO, OBJ, or STL geometry into a `MoosasModel`. |
 | `MoosasPy.MoosasModel` | Load, inspect, edit, and save complete building models. |
 | `MoosasPy.simulation` | Run energy, radiation, weather, airflow, and coupled workflows. |
+
+`MoosasSpace` is defined in `MoosasPy.model.space` and exported by
+`MoosasPy.model`. Import it with `from MoosasPy.model import MoosasSpace`;
+the former `MoosasPy.transform.geometry.element.MoosasSpace` import path has
+been removed.
+
+`MoosasFloor` and `MoosasEdge` are defined in `MoosasPy.model.boundary` and
+exported by `MoosasPy.model`. Import them with
+`from MoosasPy.model import MoosasFloor, MoosasEdge`; their former
+`MoosasPy.transform.geometry.element` import paths have been removed.
+Geometry surfaces remain in `MoosasPy.transform.geometry.element`.
+
+XML serialization belongs to `MoosasPy.model.io.xml`, not the domain classes.
+The former object `to_xml` methods have been removed. Use `build_xml(model,
+write_geometry=False)` for a complete model, or `element_to_xml`,
+`floor_to_xml`, `edge_to_xml`, and `space_to_xml` for individual objects.
+XML/JSON file formats and `MoosasModel.save` remain unchanged. Legacy
+`fromDict` construction and `MoosasSpace.to_string` are not changed by this
+serialization relocation.
 
 ## Requirements and Installation
 
@@ -136,14 +157,37 @@ The current transformation options are:
 | `solve_duplicated` | `True` | Remove duplicated geometry. |
 | `solve_redundant` | `True` | Merge redundant coplanar geometry. |
 | `solve_overlap` | `True` | Resolve overlapping faces. |
-| `triangulate_faces` | `True` | Triangulate horizontal faces where required. |
 | `break_wall_vertical` | `True` | Split walls at building levels. |
 | `break_wall_horizontal` | `True` | Split walls at horizontal intersections. |
 | `attach_shading` | `False` | Retain unused faces as shading or thermal mass. |
-| `divided_zones` | `False` | Convexify complex zones. |
-| `simplify_boundary` | `False` | Simplify source boundaries before generation. |
-| `insert_core` | `False` | Generate offset perimeter/core thermal zones and AirBoundary partitions; automatically enables spatial division. No physical core is inserted. |
+| `zoning_mode` | `"real"` | Zoning strategy: `"real"` (actual rooms), `"real_convex"` (actual rooms + convex partitions), `"outer"` (outer boundary only), `"outer_convex"` (outer boundary + convex partitions), `"outer_core"` (outer boundary + core/perimeter), `"obb"` (scaled OBB per storey), or `"obb_core"` (scaled OBB + core/perimeter). |
 | `standardize` | `False` | Standardize the finalized model geometry. |
+
+With `solve_overlap=True`, fully coincident horizontal faces at the same
+elevation are merged before space assembly, including faces smaller than
+1 m². Attached openings are retained; conflicting face properties or
+overlapping incompatible openings raise an error. Partially overlapping faces
+are not removed as duplicates.
+
+With `zoning_mode` set to `"real_convex"`, `"outer_convex"`, `"outer_core"`, or `"obb_core"`, small or slender pieces
+produced by convexifying a horizontal face or partitioning a boundary are merged back into an
+edge-sharing piece of the same source face. A piece without such a neighbor is
+preserved and reported in the transformation log; generated face IDs can
+change.
+
+With `zoning_mode` set to `"outer_core"` or `"obb_core"`, boundaries between actual core regions and perimeter
+regions are opaque, paired interzone walls using the existing wall thermal
+settings. They do not use AirBoundary `SimpleMixing`. Convex subdivisions
+inside either region and zero-width centerlines from collapsed narrow cores
+remain air boundaries. This changes boundary physics, not zoning geometry or
+space-type recognition. Existing cached models and IDFs retain their old
+categories; regenerate from source geometry to apply this rule.
+
+Generated core-ring and centerline segments up to 0.01 m are merged before
+partitioning. A standalone centerline no longer than 0.01 m collapses and is
+omitted from the line constraints. Source boundaries are unchanged; if merging would invalidate the
+generated geometry or create a new intersection, transformation raises an
+error. This may change generated partitions and their IDs.
 
 Example with explicit processing choices:
 
@@ -152,7 +196,7 @@ from MoosasPy.transform import TransformOptions, transform
 
 options = TransformOptions(
     attach_shading=True,
-    divided_zones=True,
+    zoning_mode="outer_convex",
     standardize=True,
 )
 model = transform("massing.obj", options=options)
@@ -172,7 +216,7 @@ can change the resulting partition count.
 
 Wall loops alone do not define enclosed spaces. Open-to-sky courtyards remain
 holes in the surrounding building footprint, but are neither emitted as spaces
-or voids nor convex-partitioned by `divided_zones`. Physical overhead coverage is
+or voids nor convex-partitioned by `zoning_mode`. Physical overhead coverage is
 checked across higher storeys, so a roofed multi-storey atrium can still be
 assembled from stacked voids. Opaque roofs and glazed skylights count as cover;
 shading-only faces and air boundaries do not.
@@ -188,6 +232,18 @@ thresholds are unchanged. Rebuild models from their original
 geometry sources to benefit from the finer precision: loading an existing
 model or IDF cannot restore coordinates already discarded.
 
+Space topology nodes active walls at shared endpoints before recording adjacency.
+Partially coincident walls are split into matching segments and shared by the
+adjacent spaces, rather than exported as two outdoor walls. Physical walls take
+precedence over coincident virtual cuts. Wall splitting retains thermal settings,
+categories and glazing settings. The projected union of an element's source
+faces determines its area, so dissolved duplicate faces do not inflate
+area-based infiltration. Unsplit source geometry IDs are retained for alignment.
+A window is split at the ends of collinear walls lying inside its span. Each
+piece is attached to a matching wall; a piece without one, such as a piece
+over a gap between walls, gets its own curtain wall. Split pieces receive new
+geometry IDs.
+
 ### Building Model
 
 `MoosasModel` stores geometry, spaces, topology, thermal settings, schedules,
@@ -201,7 +257,7 @@ collections include:
 - `skylightList`: skylight elements.
 - `levelList`: detected building levels.
 - `buildingTemplate`: available thermal-setting templates.
-- `schedule` and `scheduleByType`: loaded schedule definitions.
+- `schedule`: explicitly imported schedule definitions (gbXML, RDF, user-defined).
 
 Use `model.summary()` for a level-by-level element and area summary.
 
@@ -239,6 +295,110 @@ IFC conversion and inspection functions are available from
 `MoosasModel.load()` or `model.save()` because its conversion contract is
 different from the complete-model formats above.
 
+#### OpenFOAM Mesh and CFD Export
+
+OpenFOAM export uses `exportFoam()`, not `model.save()`. The `.foam` target is
+a ParaView marker; its parent directory is the generated case directory.
+Exporting does not require OpenFOAM. Meshing and solving CFD cases require an
+OpenFOAM Foundation 12 installation.
+
+To export a single-room volume mesh, select a room by its zero-based index:
+
+```python
+from MoosasPy.transform import transform
+from MoosasPy.model.io.foam import exportFoam
+
+model = transform("test/caseFile/test0_6spacesIntersection.geo", input_type="geo")
+saved = exportFoam(
+    model,
+    "cases/room/room.foam",
+    space_index=0,
+    grid_size=1.0,
+    layers=8,
+)
+print(saved.primary_path)
+```
+
+The room must have one horizontal floor face and a constant height. The output
+contains an extruded `constant/polyMesh`, a `constant/moosasGrid.json` mapping,
+and the `.foam` marker. This mesh-only mode does not create solver settings or
+initial fields.
+
+For an indoor CFD case, provide one inlet and one outlet belonging to the
+selected room:
+
+```python
+from MoosasPy.transform import transform
+from MoosasPy.model.io.foam import exportFoam
+
+model = transform("test/caseFile/test6_twoVolumes.geo", input_type="geo")
+conditions = {
+    "viscosity": 1.5e-5,
+    "turbulence_intensity": 0.05,
+    "turbulence_length": 1.0,
+    "iterations": 1000,
+    "inlet": {"opening": "gls_g_80", "velocity": [0.409451, 0.286966, 0.0]},
+    "outlet": {"opening": "gls_g_79", "pressure": 0.0},
+}
+saved = exportFoam(
+    model,
+    "cases/indoor/case.foam",
+    scenario="indoor",
+    space_index=37,
+    grid_size=2.0,
+    conditions=conditions,
+)
+```
+
+The opening identifiers above are from the documented example model; inspect
+your own room's glazing and skylight IDs before using them. Inlet velocity is
+in world coordinates in m/s and must point into the room. Outlet pressure is
+kinematic gauge pressure in m²/s². Unspecified openings remain closed.
+
+For outdoor wind flow, provide the inflow velocity, domain bounds, and an
+air point outside the building:
+
+```python
+from MoosasPy.transform import transform
+from MoosasPy.model.io.foam import exportFoam
+
+model = transform("test/caseFile/test0_6spacesIntersection.geo", input_type="geo")
+conditions = {
+    "viscosity": 1.5e-5,
+    "turbulence_intensity": 0.05,
+    "turbulence_length": 1.0,
+    "iterations": 1000,
+    "velocity": [2.0, 0.0, 0.0],
+    "domain": [[-100.0, 120.0, 0.0], [0.0, 240.0, 45.0]],
+    "inside_point": [-90.0, 130.0, 5.0],
+}
+saved = exportFoam(
+    model,
+    "cases/outdoor/case.foam",
+    scenario="outdoor",
+    grid_size=4.0,
+    conditions=conditions,
+)
+```
+
+Both CFD scenarios also require `viscosity` (m²/s), `turbulence_intensity`
+(fraction), `turbulence_length` (m), and `iterations`. They create a steady,
+isothermal, incompressible RANS case using k-epsilon. MoosasPy writes the case
+but does not run mesh generation or the solver. In the case directory, run:
+
+```sh
+surfaceCheck constant/geometry/model.stl
+blockMesh
+snappyHexMesh -overwrite
+checkMesh -allTopology -meshQuality
+foamRun -solver incompressibleFluid
+```
+
+The CFD cases assume smooth ground and uniform inflow. Atmospheric boundary
+layers, surface roughness, temperature, buoyancy, and contaminant transport are
+not modeled. CFD targets must use an empty case directory to avoid mixing old
+results with the new case.
+
 #### EnergyPlus IDF Contract
 
 MoosasPy reads and writes EnergyPlus 26.1 IDF files using the bundled 26.1
@@ -252,6 +412,10 @@ point out of the zone, windows follow their host surface, and paired interzone
 surfaces have opposite normals. The geometry projection basis is right-handed;
 rebuild models from source geometry rather than reusing caches made with the
 previous projection convention.
+
+An open space is excluded from IDF zones. If an exported zone shares a boundary
+with an excluded space, export raises an error naming the affected faces and
+spaces rather than inventing an exterior or adiabatic boundary condition.
 
 Ground floors retain the mapped template's ground method, construction, and
 matching site ground-temperature object, rather than using the generic wall
@@ -290,20 +454,36 @@ templates can still set the per-person rate explicitly.
 
 ### Apply Thermal Settings
 
-Each `MoosasSpace` receives a default residential template during model
-construction. Apply another packaged or user-provided template with
-`space.applySettings()`:
+New spaces do not automatically select a building template. Select a climate
+zone and building type explicitly:
 
 ```python
-for space in model.spaceList:
-    space.applySettings("climatezone3_GB/T51350-2019_RESIDENTIAL")
+from MoosasPy.model import apply_building_template
+
+apply_building_template(
+    model,
+    "CN/GB55015-2021/3A/Office",
+)
 
 model.spaceList[0].settings["zone_equipment"] = 8.8
+model.spaceList[0].explicit_settings.append("zone_equipment")
 ```
 
-The argument can be an exact template key, a regular-expression hint matching
-a key in `model.buildingTemplate`, or a template dictionary already present in
-that mapping. Applying a template also updates face U-values and glazing SHGC.
+`space.applySettings()` accepts only a complete template ID already registered
+in `model.buildingTemplate`; dictionaries and regex hints are not supported.
+Energy, airflow, and daylight simulations require an explicitly selected
+BuildingTemplate. Template values are resolved once per space when constructing
+simulation inputs, with explicit model edits and runtime overrides taking
+precedence. `template_overrides_model=True` replaces model edits but not runtime
+overrides. Unconditioned spaces retain disabled HVAC.
+
+The model stores one portable snapshot per selected template, while spaces store
+only `zone_template` and explicit parameter edits. XML/JSON/RDF energy metadata
+uses schema version 3 and embeds the used templates, including resolved schedules,
+once at model level. Older metadata and per-space snapshots are rejected without
+a compatibility path. Recreate those model files from source geometry and apply
+templates explicitly. `template_program` and `apply_building_template_to_space`
+have been removed; use `apply_building_template` or `space.applySettings`.
 
 Important energy-setting fields include:
 
@@ -312,17 +492,107 @@ Important energy-setting fields include:
 | `zone_wallU` | Opaque-envelope U-value in W/(m²·K). |
 | `zone_winU` | Window U-value in W/(m²·K). |
 | `zone_win_SHGC` | Window solar heat-gain coefficient. |
-| `zone_c_temp`, `zone_h_temp` | Cooling and heating set points in °C. |
+| `zone_c_temp`, `zone_h_temp` | Cooling and heating set points in °C; `null` disables that mode. |
+| `hvac_enabled` | Total HVAC operating permission, from template `hvac_availability` unless explicitly overridden; 0 off / 1 on. |
 | `zone_collingEER`, `zone_HeatingEER` | Cooling and heating efficiency values. |
-| `zone_ppsm` | Occupant density in people/m². |
-| `zone_pfav` | Outdoor-air requirement per person. |
-| `zone_popheat` | Sensible heat per person in W/person. |
-| `zone_equipment`, `zone_lighting` | Equipment and lighting loads in W/m². |
-| `zone_infiltration`, `zone_nightACH` | Infiltration and night ventilation rates. |
+| `zone_ppsm` | Effective hourly occupant density in people/m². |
+| `zone_pfav` | Effective outdoor-air requirement per person after availability schedule. |
+| `zone_equipment`, `zone_lighting` | Effective hourly gains in W/m² after usage schedules. |
+| `zone_infiltration` | Infiltration rate, optionally varying through its 8760-hour schedule. |
 | `zone_template` | Applied template identifier. |
+| `zone_room` | Room-group key for a multi-room template. |
 
-Building templates are stored in `MoosasPy/db/building_template.json`; schedule
-libraries are stored under `MoosasPy/db/schedule/`.
+Building templates use a catalog maintained in the independent
+[MOOSAS-BuildingTemplate repository](https://github.com/KLEGB/MOOSAS-BuildingTemplate)
+and a shared runtime adapter in `MoosasPy/model/building_templates.py`.
+The package bundles only the Office 3A template and its required
+office schedule in `MoosasPy/db/template/`. New spaces do not
+automatically select or apply a template. Select the namespaced identifier
+explicitly, or provide another catalog via `template_path` to
+`apply_building_template` or `library_path` to
+`load_building_template_library`. The catalog loader resolves and validates
+referenced schedules when loading.
+
+```text
+MoosasPy/db/template/
+  library.json
+  data/
+    CN/
+      GB55015-2021/
+        assumptions.json
+        archetypes/
+          Office_3A.json
+        schedules/
+          office.sch
+```
+
+The catalog manifest (`library.json`) groups standards by country code and lists
+each standard's supported `climate_zones` and `building_types`. Each standard's
+`assumptions.json` holds its `standard_metadata`, `template_assumptions`, and
+`operational_metadata`, and its template files live under `data/<country>/<standard>/archetypes/`.
+
+Each record contains room groups directly under `BuildingTemplate.Space`, with
+`air_exchange`, `internal_gains`, and `system` parameters per room; `Envelope`
+contains the shared construction groups. Set `zone_room` on every affected
+space before applying a multi-room template.
+Single-room templates use `default`; multi-room templates require an explicit
+key such as `outpatient`, `inpatient`, or a residential room type. Parameters
+use `{mode: "constant", value, unit}` or
+`{mode: "schedule", file, name, unit}`. Schedule files are JSON `.sch`
+documents with named, unit-labelled arrays of exactly 8760 hourly
+values. `null` is allowed only for temperature setpoints and means that mode is
+off. The loader resolves schedules and stores the complete template record in
+the model snapshot; catalogs and snapshots do not require a version field.
+Occupancy density, equipment power density, and lighting
+power density are each multiplied by their own hourly usage schedule. Fresh-air
+rate is multiplied by its availability schedule. The single `hvac_availability`
+follows GB table C.0.6-1; heating/cooling setpoints follow table C.0.6-2.
+Both modes require total HVAC permission and a non-null setpoint. Temperature
+targets are preserved outside operating hours, but do not trigger control while
+HVAC is off, including office holiday heating at 5 °C. Explicit `hvac_enabled`
+overrides replace the template permission; changing a setpoint does not change
+it. Separate heating/cooling availability fields and zone overrides are not
+supported; old snapshots must be updated before use.
+The catalog files contain direct construction values;
+Energy maps U-value, R-value, and SHGC into its surface model with the declared
+package assumptions. Visible reflectance/transmittance remain separate from
+solar optics.
+Occupant sensible heat is a built-in simulation assumption of 75 W/person,
+not a template parameter. Templates do not contain `occupant_heat`, and resolved
+zone inputs do not contain `zone_popheat`; runtime overrides of it are rejected.
+Source-imported occupant heat metadata does not change this simulation assumption.
+Daylight scenes use these visible template properties unless the element has an
+explicit property or the request supplies an optical override. Shared surfaces
+with conflicting template optics require an explicit override. Annual occupancy uses the same schedule-multiplied occupancy density as energy
+simulation.
+Construction leakage and opening-ratio properties are preserved in template
+records but are not consumed by AFN yet. Leakage conversion requires a declared
+reference pressure, which the current catalog does not provide; no reference
+pressure is guessed. AFN opening-ratio integration is also deferred. Only
+direct catalogs with the required metadata and structure are accepted; old
+identifiers and flattened catalog formats have no aliases or compatibility
+path.
+
+The default catalog uses stable IDs of the form
+`CN/GB55015-2021/<climate-zone>/<building-type>`. It does not infer climate
+zones or borrow another country's assumptions.
+Templates contain direct construction values and operating schedules. The
+runtime does not support table projections, conditional rule selection, or
+prescriptive WWR/skylight checks. Different standards need not share
+building-type names.
+
+`template_path` means a catalog directory containing `library.json`, not a
+single JSON file or a standard-package directory. Earlier catalog resources,
+old identifiers, and old template snapshots are not automatically migrated.
+Replace template resources explicitly and reapply them to affected models.
+The bundled catalog is loaded directly from `MoosasPy/db/template/`; no
+download or user cache is needed. To use another catalog, supply its local
+checkout through `template_path` or `library_path`.
+Versionless template snapshots round-trip through RDF/XML/JSON without the
+source catalog or `.sch` files.
+The shared model metadata payload in `MoosasPy/model/metadata.py` also
+round-trips `model.metadata` alongside energy settings, schedules, and template
+snapshots.
 
 ### Weather Data
 
@@ -391,12 +661,12 @@ print(result.data["total"])
 the requested temporal scale, with an additional zone-scale field when zone
 output is requested.
 
-Other energy options include the building type (`core`), radiation mode, and
-schedule path. `core` accepts `buildingType.RESIDENTIAL`, `OFFICE`, `HOTEL`,
+Other energy options include the building type (`core`) and radiation mode.
+`core` accepts `buildingType.RESIDENTIAL`, `OFFICE`, `HOTEL`,
 `SCHOOL`, or `COMMERCIAL`. Apply the matching climate-zone building template
 to each space before simulation; the non-residential types share the public
-building calculation path and use their templates and schedules for distinct
-occupancy, equipment, and lighting profiles.
+building calculation path and use their template operation profiles for
+distinct occupancy, equipment, and lighting schedules.
 
 Radiation modes are:
 
@@ -436,7 +706,8 @@ overhead.
 
 ### Radiance Daylight Analysis
 
-`RadianceRunner` performs a daylight calculation in an isolated workspace:
+`RadianceRunner` provides point-in-time and annual daylight calculations. A
+point-in-time calculation uses an explicit sky:
 
 ```python
 from datetime import datetime
@@ -461,8 +732,77 @@ for floor in result.floors:
 are not separate simulation inputs.
 
 Each floor result contains grid illuminances, daylight factor, and the fraction
-of points exceeding 300 lux. The runner reports the `oconv` and `rtrace`
-commands used by the calculation.
+of points exceeding 300 lux.
+
+For an annual calculation, prepare a full-year WEA from EPW weather and pass it
+to `AnnualDaylightRequest`:
+
+```python
+import numpy as np
+
+from MoosasPy.simulation.radiation import AnnualDaylightRequest, RadianceRunner
+from MoosasPy.simulation.weather import convert_epw_to_wea
+
+wea_file = convert_epw_to_wea("custom.epw", "analysis-input/custom.wea")
+request = AnnualDaylightRequest(
+    wea_file,
+    output_dir="results",
+    grid_spacing_m=0.5,
+    workplane_height_m=0.76,
+    processes=2,
+)
+result = RadianceRunner(model).run_annual(request)
+
+total = np.load(result.illuminance_total_file, mmap_mode="r")
+direct = np.load(result.illuminance_direct_file, mmap_mode="r")
+print(total.shape, result.manifest_file)
+```
+
+The result matrices are file-backed with shape `(sensors, 8760)`; use memory
+mapping for large annual results. The manifest records resolved inputs,
+assumptions, and metric settings. Successful runs retain their output directory.
+
+Common request options include:
+
+| Option | Default | Description |
+| --- | ---: | --- |
+| `grid_spacing_m` | 0.5 | Clipped horizontal sensor-grid spacing in metres. |
+| `workplane_height_m` | 0.76 | Sensor height above the floor in metres. |
+| `sky_subdivision` | 2 | Reinhart sky subdivision. |
+| `north_rotation_deg` | 0 | Counter-clockwise model north rotation. |
+| `ambient_bounces` | 5 | Ambient reflection depth. |
+| `ambient_divisions` | 4096 | Ambient sampling divisions. |
+| `processes` | 1 | Number of native calculation processes. |
+| `space_ids` | `None` | Optional tuple of spaces to analyze. |
+| `occupied_by_space` | `None` | Per-space 8760-entry boolean occupancy masks. |
+| `optical_overrides` | `None` | Per-element overrides for visible optical properties. |
+
+When no request mask is supplied, a space can define
+`settings["daylight_occupied_mask"]` with 8760 boolean values. An applied
+building template instead uses its 8760 occupancy-density schedule. Non-template
+spaces may still use the legacy `zone_work_start` and `zone_work_end` daily
+interval fallback; it does not infer weekdays or holidays. Zero occupied hours
+are reported as such, not as a zero performance score.
+
+By default, DA counts occupied hours at or above 300 lux and cDA uses the
+occupied-hour average of illuminance divided by 300 lux, capped at 1. sDA is
+the area fraction meeting DA for at least 50% of occupied time. UDI bands are
+below 100 lux, 100–2000 lux, and above 2000 lux. ASE is the area fraction with
+direct illuminance above 1000 lux for more than 250 occupied hours. Thresholds
+can be changed with `da_threshold_lux`, `required_time_fraction`,
+`udi_lower_lux`, `udi_upper_lux`, `ase_threshold_lux`, and `ase_hours`.
+Per-space sDA and ASE are area-weighted; ratios are represented from 0 to 1.
+
+Annual analysis requires an ordered, complete, hourly, non-leap WEA with 8760
+records and valid DNI/DHI data. The analysis uses the model's fixed shading
+state and scalar, achromatic visible properties. It does not operate blinds
+and is not a full LM-83 operational-shading assessment; BSDF and colored
+optical materials are not supported. Visible transmittance, solar
+transmittance, and SHGC are distinct properties. Opaque surfaces use
+`visible_reflectance`; windows and skylights use `visible_transmittance`.
+Missing visible values use defaults recorded in the run manifest: VLT 0.70,
+floor reflectance 0.30, ceiling reflectance 0.75, and 0.60 for other opaque
+surfaces.
 
 ### Ventilation Analysis
 
@@ -580,22 +920,42 @@ unless another tool must exchange one of these files directly.
 The installed package expects the following directories to remain adjacent to
 the Python modules:
 
-- `db/`: building templates, schedules, weather records, material data, the
+- `db/`: weather records, material data, the
   EnergyPlus 26.1 IDD, and the default IDF template.
-- `libs/rad/`: the Moosas radiation engine and Radiance executables/resources.
-- `libs/vent/`: AFN tools and platform-specific CONTAM distributions.
-- `libs/weather/`: EPW-to-WEA and cumulative-sky executables/resources.
+- `libs/radiance/`: one Radiance installation shared by daylight and weather.
+- `libs/contam/`: CONTAM distributions and the simread response template.
+- `libs/moosas_rad/`, `libs/moosas_afn/`, `libs/moosas_energy/`: independent
+  native engines. Executables are under `<platform>/bin/`; Radiance function
+  files are under `<platform>/lib/`.
+- `db/radiation/`, `db/airflow/`: solar directions and the pressure model.
+
+Building templates live in the independent repository and the per-user cache,
+not adjacent to the Python modules.
+
+Go source and build scripts live directly in `libs/moosas_rad/` and
+`libs/moosas_afn/` alongside their runtimes and are included in distributions.
+Runtime inputs and outputs
+belong in simulation workspaces, never in `libs/`. Old resource paths were
+removed without compatibility aliases; external scripts must use the new layout.
 
 The Python distribution includes these resources through `pyproject.toml` and
 `MANIFEST.in`.
 
 ## Testing
 
-Tests and fixtures belong under the repository-level `test/` directory. Run the
-full suite from the repository root:
+Tests and fixtures belong under the repository-level `test/` directory. The
+default run excludes tests marked `slow` (heavy integration and external-solver
+runs). Run the fast suite from the repository root:
 
 ```bash
 python -m pytest -q
+```
+
+Run the slow tier, or the full suite, before releases:
+
+```bash
+python -m pytest -q -m slow
+python -m pytest -q -m "slow or not slow"
 ```
 
 The suite covers geometry regressions, model I/O, resource packaging,
